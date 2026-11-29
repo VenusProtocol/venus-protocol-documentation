@@ -61,6 +61,7 @@ EBrake supports two Comptroller families. The currently published registry lists
 | ------------------------------------ | ---------------------------------------------------- | -------------------------------------------------- |
 | `decreaseCF(market, newCF)`          | Core: iterates all listed pools and skips CF at or below `newCF`; Spoke: applies to the market through its own Comptroller | Applies to the single market; reverts if `newCF > currentCF` |
 | `decreaseCF(market, poolId, newCF)`  | Supported — targets a single pool (core or e-mode)  | Reverts with `NotSupportedOnRemoteChain` |
+| `resetCFSnapshot(market, poolId)`    | Supported — clears one pool's CF/LT snapshot        | Reverts with `NotSupportedOnRemoteChain` |
 | `pauseFlashLoan()`                   | Supported — flash loans only exist on Diamond       | Not ACM-granted                                    |
 | `disablePoolBorrow(poolId, market)`  | Supported — per-pool granular borrow disable        | Not ACM-granted                                    |
 | `revokeFlashLoanAccess(account)`     | Supported — removes account from flash loan whitelist | Not ACM-granted                                  |
@@ -618,6 +619,35 @@ Clears `poolCFs` and `poolLTs` for all relevant pools (all pools on Diamond; poo
 ##### Events
 
 - `CFSnapshotReset` emitted on success
+
+---
+
+#### resetCFSnapshot (single pool)
+
+Reset the stored CF/LT snapshot of a market in one pool only. Called by governance after restoring the collateral factor of one pool while other pools of the same market stay tightened, so their snapshots are kept.
+
+```solidity
+function resetCFSnapshot(address market, uint96 poolId) external
+```
+
+##### Parameters
+
+| Name   | Type      | Description                                           |
+| ------ | --------- | ----------------------------------------------------- |
+| market | `address` | The vToken market address whose CF snapshot to clear. |
+| poolId | `uint96`  | The pool ID (0 for the core pool, >0 for e-mode pools). |
+
+##### Behavior
+
+Clears `poolCFs[poolId]` and `poolLTs[poolId]` for the market and leaves the snapshots of every other pool in place. Does not touch cap snapshots. Reverts with `NotSupportedOnRemoteChain` on remote (IL) instances. Added in [`venus-periphery` v1.5.0](https://github.com/VenusProtocol/venus-periphery/tree/v1.5.0/contracts/EmergencyBrake) and live on BNB Chain since [VIP-683](https://app.venus.io/#/governance/proposal/683?chainId=56), which upgraded EBrake to implementation [`0x0e18f3CA31080fBeF44378372Ec8602fA64cBC63`](https://bscscan.com/address/0x0e18f3CA31080fBeF44378372Ec8602fA64cBC63).
+
+##### Access Requirements
+
+- ACM permission required: `resetCFSnapshot(address,uint96)`
+
+##### Events
+
+- `PoolCFSnapshotReset(market, poolId)` emitted on success
 
 ---
 

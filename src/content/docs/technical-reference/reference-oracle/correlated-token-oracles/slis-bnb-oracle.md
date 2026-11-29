@@ -18,7 +18,7 @@ constructor(
 )
 ```
 
-The BNB mainnet v2.16.0 artifact is the non-proxy contract `0xDDE6446E66c786afF4cd3D183a908bCDa57DF9c1`. At block `118367342`, its snapshot interval was `2,592,000` seconds, its growth rate was `1,585,489,599` per second, its gap was `3,605,309,800,137,118`, and `isCapped()` returned false.
+The BNB mainnet v2.16.0 artifact is the non-proxy contract `0xDDE6446E66c786afF4cd3D183a908bCDa57DF9c1`. At block `136339120`, after [VIP-683](https://app.venus.io/#/governance/proposal/683?chainId=56) lowered its annual growth rate from 5% to 2% and its snapshot gap from 0.35% to 0.17%, its snapshot interval was `2,592,000` seconds, its growth rate was `634,195,839` per second, its gap was `1,767,387,825,274,791`, and `isCapped()` returned false.
 
 `STAKE_MANAGER()` exposes the immutable Synclub dependency, and `NATIVE_TOKEN_ADDR()` exposes the BNB pricing sentinel.
 
