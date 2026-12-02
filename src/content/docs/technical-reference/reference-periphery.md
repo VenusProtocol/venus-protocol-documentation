@@ -4,7 +4,7 @@ title: "Periphery"
 
 Venus Protocol periphery contracts extend the lending markets with product workflows, swap execution, price-deviation monitoring, and emergency controls. They are separate contracts with their own upgrade, ownership, signer, or Access Control Manager (ACM) trust boundaries.
 
-> **Version scope:** These references follow the stable [`venus-periphery` v1.2.0 release](https://github.com/VenusProtocol/venus-periphery/tree/v1.2.0), except [EBrake](/technical-reference/reference-periphery/ebrake), which follows [v1.4.0](https://github.com/VenusProtocol/venus-periphery/tree/v1.4.0). Most deployed components are upgradeable proxies, while `SwapHelper` and PositionAccount implementations use different deployment patterns. Use the [deployed-contract registry](/deployed-contracts/periphery) to find an address, then verify its current implementation and configuration on the relevant explorer before integrating or granting approvals.
+> **Version scope:** These references follow the stable [`venus-periphery` v1.2.0 release](https://github.com/VenusProtocol/venus-periphery/tree/v1.2.0), except [EBrake](/technical-reference/reference-periphery/ebrake), which follows [v1.4.0](https://github.com/VenusProtocol/venus-periphery/tree/v1.4.0), and [SmartDCA](/technical-reference/reference-periphery/smart-dca), which follows the unreleased [venus-periphery#114](https://github.com/VenusProtocol/venus-periphery/pull/114) and is not deployed yet. Most deployed components are upgradeable proxies, while `SwapHelper` and PositionAccount implementations use different deployment patterns. Use the [deployed-contract registry](/deployed-contracts/periphery) to find an address, then verify its current implementation and configuration on the relevant explorer before integrating or granting approvals.
 
 ## Overview
 
@@ -16,6 +16,7 @@ The public references cover the following systems:
 - **[SwapRouter](/technical-reference/reference-periphery/swap-router)** — swaps an input token and supplies or repays through BNB Core Pool markets.
 - **[DeviationSentinel](/technical-reference/reference-periphery/deviation-sentinel)** — compares configured oracle and DEX prices and routes qualifying incidents to EBrake on the networks listed in the registry.
 - **[EBrake](/technical-reference/reference-periphery/ebrake)** — exposes selected tighten-only Comptroller actions, and from v1.3.0 Liquidity Hub pauses, to explicitly authorized incident-response callers.
+- **[SmartDCA](/technical-reference/reference-periphery/smart-dca)** — runs monthly dollar-cost averaging plans from a stable into an asset on BNB Chain, with the waiting stable in a Liquidity Hub; [SmartDCALens](/technical-reference/reference-periphery/smart-dca-lens) reads its plans and pairs.
 
 ## Key Features
 
