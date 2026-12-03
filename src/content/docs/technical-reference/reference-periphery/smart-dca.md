@@ -71,7 +71,7 @@ A round's dates never move. Rounds run one after another per pair: if a round is
 | Access Control Manager      | `forceBuy`, `addPair` and every setter, `pause`, `unpause`, `sweepToken`                                   |
 | Owner (Normal Timelock)     | `setAccessControlManager`, `transferOwnership`; the new owner then calls `acceptOwnership`                 |
 
-The keeper list is a plain allowlist set with `setKeeper`, not an ACM role. The deployment script puts SmartDCA behind a transparent proxy owned by `DefaultProxyAdmin`, initializes it with the Access Control Manager, the Reserve and SwapHelper, and makes the Normal Timelock its pending owner. The launch proposal accepts ownership, grants the ACM permissions, and sets the keepers, routers and pairs. On BNB Chain it is planned to grant `forceBuy` to the Guardian only.
+The keeper list is a plain allowlist set with `setKeeper`, not an ACM role. The deployment script puts SmartDCA behind a transparent proxy owned by `DefaultProxyAdmin`, initializes it with the Access Control Manager, the Reserve and SwapHelper, and makes the Normal Timelock its pending owner. The launch proposal accepts ownership, grants the ACM permissions, and sets the keepers, routers and pairs.
 
 ### Parameters
 
@@ -171,7 +171,7 @@ Pays `receiver` `amount` of the asset bought so far, or all of it with `type(uin
 function withdrawBought(uint256 planId, uint256 amount, bool toCore, address receiver) external
 ```
 
-Allowed while the plan's round is running: a running round's buy only counts once it settles. A partial amount is converted to units rounded up, so `receiver` gets at least `amount` unless Core takes a redeem fee. With `toCore`, the asset is paid as the asset's Core vTokens worth at least `amount`, and no redeem fee applies. Use it when Core cannot redeem the asset, for example with too little cash or redeem paused.
+Allowed while the plan's round is running: a running round's buy only counts once it settles. A partial amount is converted to units rounded up, so `receiver` gets at least `amount` unless Core takes a redeem fee. With `toCore`, the asset is paid as the asset's Core vTokens worth at least `amount`, and no redeem fee applies. Use it when Core cannot redeem the asset, for example with too little cash or redeem paused. It still reverts while Core is paused or the vToken's TRANSFER action is paused.
 
 ##### Errors
 
@@ -353,7 +353,7 @@ Controlled by the Access Control Manager.
 - `UnknownPair`, `PairPaused`, `ExceedsStableLeft`, `SlippageExceeded`
 - `ZeroAmount` if starting the round redeems nothing
 - `StartRoundNotCalled` if no locked round is left once empty rounds are settled
-- on the fill that settles the round, every `settleRound` error
+- on the fill that settles the round, the asset source's deposit error (`SourceCallFailed`, a Comptroller message or the Hub's error)
 
 ##### Events
 

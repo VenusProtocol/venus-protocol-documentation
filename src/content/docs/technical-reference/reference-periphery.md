@@ -16,7 +16,7 @@ The public references cover the following systems:
 - **[SwapRouter](/technical-reference/reference-periphery/swap-router)** — swaps an input token and supplies or repays through BNB Core Pool markets.
 - **[DeviationSentinel](/technical-reference/reference-periphery/deviation-sentinel)** — compares configured oracle and DEX prices and routes qualifying incidents to EBrake on the networks listed in the registry.
 - **[EBrake](/technical-reference/reference-periphery/ebrake)** — exposes selected tighten-only Comptroller actions, and from v1.3.0 Liquidity Hub pauses, to explicitly authorized incident-response callers.
-- **[SmartDCA](/technical-reference/reference-periphery/smart-dca)** — runs monthly dollar-cost averaging plans from a stable into an asset on BNB Chain, with the waiting stable in a Liquidity Hub; [SmartDCALens](/technical-reference/reference-periphery/smart-dca-lens) reads its plans and pairs.
+- **[SmartDCA](/technical-reference/reference-periphery/smart-dca)** — runs monthly dollar-cost averaging plans from a stable into an asset on BNB Chain, with the waiting stable in a Liquidity Hub or a Core market; [SmartDCALens](/technical-reference/reference-periphery/smart-dca-lens) reads its plans and pairs.
 
 ## Key Features
 
