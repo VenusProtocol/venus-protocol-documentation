@@ -26,7 +26,7 @@ Returns all zero for an unknown id. For a cancelled or claimed plan, only `owner
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `owner`            | Plan owner                                                                                                                                                                |
 | `pairId`           | Pair the plan buys on                                                                                                                                                     |
-| `state`            | `None`, `Active`, `Matured` (active with every buy settled), `Cancelled` or `Claimed`                                                                                      |
+| `state`            | `0 None`, `1 Active`, `2 Matured` (active with every buy settled), `3 Cancelled`, `4 Claimed`. These numbers differ from `SmartDCA.plans(planId).status`, which has no `Matured`                                                                                      |
 | `firstBuyRound`    | First round the plan bought in, before any top up                                                                                                                         |
 | `lastRound`        | Last round of the plan's schedule; for a cancelled plan, the round it would have ended in                                                                                 |
 | `inRunningRound`   | True while the plan's buy is in a locked round that has not settled                                                                                                       |
@@ -38,13 +38,13 @@ Returns all zero for an unknown id. For a cancelled or claimed plan, only `owner
 | `nextBuyStable`    | Stable the next buy will sell. On the last buy it is all of `stableWaiting`                                                                                               |
 | `principalPerBuy`  | Principal in each buy                                                                                                                                                     |
 | `nextBuyFee`       | Fee on the next buy: `max(0, nextBuyStable - principalPerBuy) × e`                                                                                                        |
-| `nextBuyNet`       | Next buy after its fee: `nextBuyStable × (1 - e) + principalPerBuy × e`                                                                                                   |
+| `nextBuyNet`       | The plan's share of the next round's net stable: `nextBuyStable × (1 - e) + principalPerBuy × e`. Not always `nextBuyStable - nextBuyFee`: the fee is pooled per round, so a plan whose own buy earned no interest can get slightly more than `nextBuyStable`                                                                                                   |
 | `netWaiting`       | `nextBuyNet × buysLeft`                                                                                                                                                   |
 | `displayedWaiting` | Stable that will still be swapped: `netWaiting + stablePending`                                                                                                           |
 | `assetUnits`       | Asset units bought and not yet paid out                                                                                                                                   |
 | `assetValue`       | `assetUnits` as an asset amount. A payout to Core pays vTokens instead, so convert at the vToken's exchange rate to show that amount                                     |
 
-`e` is the fee rate when the next buy's round redeems more than its principal, and 0 otherwise. For the pair's next round it is estimated from the pair's totals now; for a later round, from the plan's own values. The rate in force when the round starts is the one charged.
+`e` is the fee rate as a fraction (`feeRateBps / 10,000`) when the next buy's round redeems more than its principal, and 0 otherwise. For the pair's next round it is estimated from the pair's totals now; for a later round, from the plan's own values. The rate in force when the round starts is the one charged.
 
 ---
 

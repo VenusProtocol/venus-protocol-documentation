@@ -14,10 +14,10 @@ How one month runs for one pair:
 
 1. **Lock.** On the 15th at 00:00 UTC+8 the pair's round locks. Plans in it cannot top up or cancel until it settles, and new plans join next month's round instead.
 2. **`startRound`.** A keeper redeems the round's stable from the yield source and sends the fee to the Reserve. The fee is a share of the interest only, never of principal.
-3. **`swapRoundPart`.** The keeper swaps that stable for the asset through [SwapHelper](/technical-reference/reference-periphery/swap-helper), in as many swaps as it likes and of the size it picks, on routes built and signed off chain. Each swap must return at least the keeper's fresh quote less `maxSlippageBps`, and that minimum can be at most `maxOracleDeviationBps` below the oracle value.
+3. **`swapRoundPart`.** The keeper swaps that stable for the asset through [SwapHelper](/technical-reference/reference-periphery/swap-helper), in as many swaps as it likes and of the size it picks, on routes built and signed by the Venus swap API. Each swap must return at least the keeper's quote less `maxSlippageBps`, and that minimum can be at most `maxOracleDeviationBps` below the oracle value.
 4. **`settleRound`.** Once all the stable is sold, the asset bought is supplied to its yield source and the round closes.
 
-If the keeper or the swap backend is down, `forceBuy` lets an ACM-authorized account fill the round from 24 hours after its lock time.
+If the keeper or the Venus swap API is down, `forceBuy` lets an ACM-authorized account fill the round from 24 hours after its lock time.
 
 SmartDCA never borrows and never enables a market as collateral, so nothing it holds can be liquidated.
 
@@ -36,12 +36,12 @@ SmartDCA never borrows and never enables a market as collateral, so nothing it h
 
 Every amount in SmartDCA is one of four kinds:
 
-| Kind           | Example names                  | Meaning                                                                                                                                  |
-| -------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Token amount   | `stableAmount`, `assetAmount`  | Wei of a token                                                                                                                           |
-| Source share   | `sharesHeld`                   | What SmartDCA holds in a yield source: Liquidity Hub shares or Core vTokens                                                              |
-| Unit           | `stableUnits`, `assetUnits`    | A plan's claim on SmartDCA's shares of one pair side. Interest raises the value of a unit, never the number of units                    |
-| Principal      | `principal`                    | Stable a plan deposited for one buy. The fee is only taken on what a buy redeems above its principal                                    |
+| Kind         | Example names                       | Meaning                                                                                                              |
+| ------------ | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Token amount | `stableAmount`, `assetAmount`       | Wei of a token                                                                                                       |
+| Source share | `sharesHeld`                        | What SmartDCA holds in a yield source: Liquidity Hub shares or Core vTokens                                          |
+| Unit         | `stableUnits`, `assetUnits`         | A plan's claim on SmartDCA's shares of one pair side. Interest raises the value of a unit, never the number of units |
+| Principal    | `principalPerBuy`, `roundPrincipal` | Stable a plan deposited for one buy. The fee is only taken on what a buy redeems above its principal                 |
 
 Each pair side keeps its own `YieldSource` record, so two pairs with the same stable can use different sources. One unit is backed by `sharesHeld / unitsIssued` shares of that source. `sharesHeld` is counted in storage, so tokens sent to SmartDCA directly do not change any plan's value.
 
@@ -53,7 +53,7 @@ $$
 \text{stableUnitsPerBuy} \times \frac{\text{stableRedeemed}}{\text{roundStableUnits}} \times (1 - e) + \text{principalPerBuy} \times e
 $$
 
-so each plan pays the fee on its own interest only. A plan's asset units are its units per buy times the growth of the first index over its settled rounds, plus its principal per buy times the growth of the second. Fees, index steps and bought amounts round down: a fee never takes more than its rate, and plans are never credited more asset than a round bought.
+where $$e$$ is the rate the round charged (`Round.feeRateBps` / 10,000), 0 when the round redeemed no more than its principal; `stableRedeemed` is the stable the round redeemed from its source; and `roundStableUnits` is the stable units the round sold. So each plan pays the fee on its own interest only. A plan's asset units are its units per buy times the growth of the first index over its settled rounds, plus its principal per buy times the growth of the second. Fees, index steps and bought amounts round down: a fee never takes more than its rate, and plans are never credited more asset than a round bought.
 
 ### Round calendar
 
@@ -68,7 +68,8 @@ A round's dates never move. Rounds run one after another per pair: if a round is
 | Plan owner                  | `topUpPlan`, `withdrawBought`, `cancelPlan`, `claimPlan`, `transferPlan`                                    |
 | Anyone                      | `createPlan` (for any `owner`), `syncPair`, `claimRewards`, views                                          |
 | Keepers (`isKeeper`)        | `startRound`, `swapRoundPart`, `settleRound`, from the round's lock time                                   |
-| Access Control Manager      | `forceBuy` and every setter, `pause`, `unpause`, `sweepToken`                                              |
+| Access Control Manager      | `forceBuy`, `addPair` and every setter, `pause`, `unpause`, `sweepToken`                                   |
+| Owner (Normal Timelock)     | `setAccessControlManager`, `transferOwnership`; the new owner then calls `acceptOwnership`                 |
 
 The keeper list is a plain allowlist set with `setKeeper`, not an ACM role. The deployment script puts SmartDCA behind a transparent proxy owned by `DefaultProxyAdmin`, initializes it with the Access Control Manager, the Reserve and SwapHelper, and makes the Normal Timelock its pending owner. The launch proposal accepts ownership, grants the ACM permissions, and sets the keepers, routers and pairs. On BNB Chain it is planned to grant `forceBuy` to the Guardian only.
 
@@ -92,7 +93,7 @@ The launch proposal sets the values in force at launch. `FALLBACK_DELAY` is a co
 
 - `AccessControlledV8`: privileged functions are checked against the Access Control Manager
 - `PausableUpgradeable`: `pause` and `unpause` for every pair at once
-- `ReentrancyGuardUpgradeable`: every plan and round call is `nonReentrant`
+- `ReentrancyGuardUpgradeable`: every plan and round call except `transferPlan`, which makes no external call, is `nonReentrant`
 
 SmartDCA links the external library `SmartDCAAdminLib` (source checks, yield-source moves, keeper swaps and `forceBuy` fills) to stay under the EIP-170 size limit. `SmartDCAMath` holds the round dates, the fee and the index math.
 
@@ -110,6 +111,8 @@ SmartDCA links the external library `SmartDCAAdminLib` (source checks, yield-sou
 ## Solidity API
 
 ### Plan functions
+
+Every plan function reverts with `Pausable: paused` while SmartDCA is paused. A function that deposits into or redeems from a yield source also reverts with that source's error (`SourceCallFailed`, a Comptroller message or the Hub's error) when the source refuses. `toCore` covers only the asset side: a cancel still reverts if the stable source cannot redeem.
 
 #### createPlan
 
@@ -214,7 +217,7 @@ Pays `receiver` the asset of a plan whose buys have all settled, and closes it.
 function claimPlan(uint256 planId, bool toCore, address receiver) external
 ```
 
-With `toCore`, `receiver` gets the asset's Core vTokens and keeps earning; collateral is not enabled for them. Up to `scheduleBuys - 1` stable units, left by rounding the per-buy amount down, are dropped here; each is worth about one share of the first source the stable side used.
+With `toCore`, `receiver` gets the asset's Core vTokens and keeps earning; collateral is not enabled for them. Up to `scheduleBuys - 1` stable units (`scheduleBuys` is the number of buys in the plan's current schedule, which a top-up restarts), left by rounding the per-buy amount down, are dropped here; each is worth about one share of the first source the stable side used.
 
 ##### Errors
 
@@ -287,8 +290,8 @@ The keeper picks the size of each swap and how many swaps a round takes.
 | --------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | pairId    | uint32  | The pair                                                                                                                                            |
 | stableIn  | uint256 | Stable amount to sell; above 0 and at most the round's `stableToSwap`                                                                              |
-| quotedOut | uint256 | Fresh quote for `stableIn` in the asset, with pool fees already taken; must not be 0                                                                |
-| swapData  | bytes   | `SwapHelper.multicall` calldata built off chain for `stableIn` and signed for SmartDCA as the caller. It must sell `stableIn` and send the asset to SmartDCA |
+| quotedOut | uint256 | The keeper's quote for `stableIn` in the asset, with pool fees already taken; must not be 0                                                                |
+| swapData  | bytes   | `SwapHelper.multicall` calldata built by the Venus swap API for `stableIn` and signed for SmartDCA as the caller. It must sell `stableIn` and send the asset to SmartDCA |
 
 The swap's `minOut` is `quotedOut` less `maxSlippageBps`. Before the swap, `minOut` must be at most `maxOracleDeviationBps` below the oracle value of `stableIn`. The multicall may only contain `genericCall`, `approveMax` and `sweep`: every `genericCall` target and `approveMax` spender must be on `allowedRouters`, and every `sweep` must send the pair's stable or asset to SmartDCA. After the swap, all of `stableIn` must have been sold (no stable may come back to SmartDCA or stay in SwapHelper), and the asset received must be at least `minOut`.
 
@@ -322,7 +325,7 @@ Reverts while the asset's source refuses the deposit, for example on a Core supp
 
 ##### Errors
 
-`NotRoundCaller`, `PairPaused`, `RoundNotStarted`, `StartRoundNotCalled`, and `StableLeft` while stable is left to swap. A refused deposit reverts with the source's own error: `SourceCallFailed` when a Core vToken returns an error code, or the Hub's error.
+`NotRoundCaller`, `PairPaused`, `RoundNotStarted`, `StartRoundNotCalled`, and `StableLeft` while stable is left to swap. A refused deposit reverts with the source's own error. A Core supply cap or mint pause reverts with the Comptroller's message (`market supply cap reached`, `action is paused`). `SourceCallFailed` is for a vToken that returns a non-zero error code, and a Hub reverts with its own error.
 
 ##### Events
 
@@ -338,7 +341,7 @@ Buys part or all of the pair's running round from the caller without the keeper 
 function forceBuy(uint32 pairId, uint256 stableOut, uint256 assetIn) external
 ```
 
-Callable from `FALLBACK_DELAY` (24 hours) after the round's lock time until it settles. SmartDCA swaps nothing itself: how the caller gets the asset is up to it. The caller must first `approve` SmartDCA for `assetIn` of the asset. The asset received, counted as a balance change, must be at least the oracle value of `stableOut` less `forceBuyMaxDeviationBps`, rounded up; then `stableOut` is sent to the caller. A round can be filled over several calls, and the keeper can keep swapping the same round in between. `stableOut = 0` fills nothing: it starts the round if needed and settles it when no stable is left.
+Callable from `FALLBACK_DELAY` (24 hours) after the round's lock time until it settles. SmartDCA swaps nothing itself: how the caller gets the asset is up to it. The caller must first `approve` SmartDCA for `assetIn` of the asset. The asset received, counted as a balance change, must be at least the oracle value of `stableOut` less `forceBuyMaxDeviationBps`, rounded up; then `stableOut` is sent to the caller. A round can be filled over several calls, and the keeper can keep swapping the same round in between. `stableOut = 0` fills nothing: it starts the round if needed and settles it when no stable is left. If the settle fails, for example because the asset source refuses the deposit, the whole call reverts, including the fill.
 
 ##### Access Requirements
 
@@ -347,7 +350,10 @@ Controlled by the Access Control Manager.
 ##### Errors
 
 - `RoundNotStarted` before 24 hours after the lock time, carrying the time it opens
-- `PairPaused`, `ExceedsStableLeft`, `SlippageExceeded`
+- `UnknownPair`, `PairPaused`, `ExceedsStableLeft`, `SlippageExceeded`
+- `ZeroAmount` if starting the round redeems nothing
+- `StartRoundNotCalled` if no locked round is left once empty rounds are settled
+- on the fill that settles the round, every `settleRound` error
 
 ##### Events
 
@@ -382,7 +388,7 @@ Every function here is controlled by the Access Control Manager.
 | `addPair(stable, asset, stableKind, stableSource, assetKind, assetSource)` | Adds a pair with the yield source of each side. Both tokens need an oracle price and the stable a `minAmountPerBuy`. Its first round is the next to lock |
 | `setYieldSource(pairId, side, kind, source)`                              | Moves one pair side to a new Hub or Core vToken in the same call; plans keep their units. A stable side holding shares cannot move from its next lock time until that round settles (`PairLocked`). Works while paused |
 | `setPairEnabled(pairId, enabled)`                                         | Allows or stops new plans and top ups; running plans keep buying                                                                                   |
-| `setPairPaused(pairId, paused)`                                           | Stops or resumes one pair's round calls, `forceBuy`, new plans and top ups. Withdraw, cancel, claim and transfer keep working                      |
+| `setPairPaused(pairId, paused)`                                           | Stops or resumes one pair's keeper calls (`startRound`, `swapRoundPart`, `settleRound`), `forceBuy`, new plans and top ups. Withdraw, cancel, claim and transfer keep working                      |
 | `pause()`, `unpause()`                                                    | Stops or resumes every plan and round call on every pair. Views, admin setters and `claimRewards` keep working                                    |
 | `setKeeper(account, allowed)`                                             | Adds or removes a keeper                                                                                                                           |
 | `setAllowedRouter(router, allowed)`                                       | Adds or removes a router keeper swaps may call or approve                                                                                          |
@@ -424,7 +430,7 @@ For values shown to users, such as a plan's waiting stable, next buy and fee, us
 | `PlanCancelled`, `CancelFeeCollected`   | A plan is cancelled, and its fee is sent to the Reserve                                               |
 | `PlanClaimed`                           | A matured plan is claimed                                                                             |
 | `PlanTransferred`                       | A plan moves to a new owner                                                                           |
-| `RoundLocked`                           | Once per round with plans, by the first call on the pair from the round's lock time                   |
+| `RoundLocked`                           | Once per round with plans, by the first `createPlan`, `claimPlan`, `startRound`, `forceBuy` or `syncPair` on the pair from the round's lock time |
 | `RoundStarted`, `RoundFeeCollected`     | A round redeems its stable, and sends its fee to the Reserve                                          |
 | `RoundPartSwapped`                      | Each swap of a round, by the keeper or by `forceBuy`                                                  |
 | `RoundSettled`                          | A round settles; an empty round settles with every amount 0                                           |
@@ -432,3 +438,7 @@ For values shown to users, such as a plan's waiting stable, next buy and fee, us
 | `PairAdded`, `PairEnabledUpdated`, `PairPausedUpdated`, `YieldSourceUpdated` | Pair configuration changes                                    |
 | `FeeRateUpdated`, `MaxFeeRateUpdated`, `MaxSlippageUpdated`, `MaxOracleDeviationUpdated`, `ForceBuyMaxDeviationUpdated`, `MinAmountPerBuyUpdated`, `BuyBoundsUpdated` | Parameter changes |
 | `KeeperUpdated`, `RouterAllowlisted`, `ReserveUpdated`, `SwapHelperUpdated`, `TokenSwept` | Admin changes                                   |
+| `Paused`, `Unpaused`                    | SmartDCA is paused or unpaused for every pair                                                         |
+| `NewAccessControlManager`, `OwnershipTransferStarted`, `OwnershipTransferred` | Inherited: the ACM or the owner changes                 |
+
+Event fields are in [`ISmartDCA.sol`](https://github.com/VenusProtocol/venus-periphery/blob/5673438b391171064484817e3e3df20308ea00e5/contracts/SmartDCA/ISmartDCA.sol).
