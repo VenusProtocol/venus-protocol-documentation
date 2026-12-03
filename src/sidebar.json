@@ -70,6 +70,10 @@
       {
         "label": "Hub-Funded Spoke Pools",
         "link": "/whats-new/hub-funded-spoke-pools"
+      },
+      {
+        "label": "Smart DCA",
+        "link": "/whats-new/smart-dca"
       }
     ]
   },
@@ -1043,6 +1047,14 @@
           {
             "label": "EBrake",
             "link": "/technical-reference/reference-periphery/ebrake"
+          },
+          {
+            "label": "SmartDCA",
+            "link": "/technical-reference/reference-periphery/smart-dca"
+          },
+          {
+            "label": "SmartDCALens",
+            "link": "/technical-reference/reference-periphery/smart-dca-lens"
           }
         ]
       },
