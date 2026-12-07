@@ -6,7 +6,7 @@ description: "Pooled monthly dollar-cost averaging from a stable into an asset, 
 
 SmartDCA runs dollar-cost averaging plans from a stable into an asset on BNB Chain. A user deposits once and picks how many monthly buys to make. Until each buy, the deposit earns interest in the pair's stable source; once a month a keeper buys for every plan of a pair at once, and the asset bought is supplied to the pair's asset source, where it keeps earning until the user takes it out. The product overview is in [What's New: Smart DCA](/whats-new/smart-dca).
 
-> **Version scope:** This reference follows [venus-periphery#114](https://github.com/VenusProtocol/venus-periphery/pull/114) at commit [`5673438`](https://github.com/VenusProtocol/venus-periphery/pull/114/commits/5673438b391171064484817e3e3df20308ea00e5), which is not merged or released yet. SmartDCA is not deployed on BNB Chain mainnet. The testnet deployment in that PR runs earlier code with a different ABI. Addresses will be listed in [Deployed Contracts](/deployed-contracts/periphery) after the launch proposal.
+> **Version scope:** This reference follows [venus-periphery#114](https://github.com/VenusProtocol/venus-periphery/pull/114) at commit [`5673438`](https://github.com/VenusProtocol/venus-periphery/pull/114/commits/5673438b391171064484817e3e3df20308ea00e5), which is not merged or released yet. SmartDCA is not deployed on BNB Chain mainnet. The BNB Chain testnet deployment runs this code; its addresses are in [Deployed Contracts](/deployed-contracts/periphery).
 
 ### Overview
 

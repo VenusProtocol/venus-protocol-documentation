@@ -6,7 +6,7 @@ description: "Read-only views of SmartDCA plans, pairs and parameters."
 
 SmartDCALens returns [SmartDCA](/technical-reference/reference-periphery/smart-dca) plans, pairs and parameters in the form the Venus app and the keeper use. It is stateless and not upgradeable, and every view takes the SmartDCA to read as its first argument.
 
-> **Version scope:** This reference follows [venus-periphery#114](https://github.com/VenusProtocol/venus-periphery/pull/114) at commit [`5673438`](https://github.com/VenusProtocol/venus-periphery/pull/114/commits/5673438b391171064484817e3e3df20308ea00e5), which is not merged or released yet. SmartDCALens is not deployed on BNB Chain mainnet.
+> **Version scope:** This reference follows [venus-periphery#114](https://github.com/VenusProtocol/venus-periphery/pull/114) at commit [`5673438`](https://github.com/VenusProtocol/venus-periphery/pull/114/commits/5673438b391171064484817e3e3df20308ea00e5), which is not merged or released yet. SmartDCALens is not deployed on BNB Chain mainnet. The BNB Chain testnet address is in [Deployed Contracts](/deployed-contracts/periphery).
 
 Token values use each yield source's view: a Hub's `previewRedeem`, which is net of the Hub's exit fee, or a Core vToken's `exchangeRateStored`, which can trail the live value by the interest not accrued yet.
 
