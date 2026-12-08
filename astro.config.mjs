@@ -24,11 +24,15 @@ export default defineConfig({
       favicon: '/favicon.svg',
       customCss: ['./src/styles/venus.css'],
       // Dark mode only: no theme script, no theme toggle.
-      components: { ThemeProvider: './src/components/Empty.astro', ThemeSelect: './src/components/Empty.astro' },
+      // SocialIcons: adds Medium, which has no built-in Starlight icon.
+      components: {
+        ThemeProvider: './src/components/Empty.astro',
+        ThemeSelect: './src/components/Empty.astro',
+        SocialIcons: './src/components/SocialIcons.astro',
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/VenusProtocol' },
         { icon: 'x.com', label: 'X', href: 'https://x.com/VenusProtocol' },
-        { icon: 'discord', label: 'Discord', href: 'https://discord.gg/venus-protocol-912811548651708448' },
         { icon: 'telegram', label: 'Telegram', href: 'https://t.me/venusprotocol' },
       ],
       editLink: { baseUrl: 'https://github.com/VenusProtocol/venus-protocol-documentation/edit/main/' },
