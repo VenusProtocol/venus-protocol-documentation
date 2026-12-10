@@ -26,6 +26,16 @@ The mainnet vault list and states below are a checkpoint at BNB block `133652444
 * Hash Global vault, position token ID `4` (**Lock** at the checkpoint): [`0xfE419E150d63ff288b9802533f6Fe2f886DB6FED`](https://bscscan.com/address/0xfE419E150d63ff288b9802533f6Fe2f886DB6FED) — created by [VIP-667](https://app.venus.io/#/governance/proposal/667?chainId=56); U supplied against hBNB collateral, up to 150,000 U over a 30-day term at a 2.7% fixed borrow rate and 10% reserve factor.
 * Octagon vault, position token ID `5` (**Lock** at the checkpoint): [`0x19209BfF412472c203892Edf0C9F0320498d9bD7`](https://bscscan.com/address/0x19209BfF412472c203892Edf0C9F0320498d9bD7) — created by [VIP-674](https://app.venus.io/#/governance/proposal/674?chainId=56); U supplied against SolvBTC collateral, up to 2,000,000 U over a 30-day term at a 4% fixed borrow rate and 10% reserve factor.
 
+#### Collateral tokens
+
+The `collateralAsset` each vault's `institutionalConfig()` returns:
+
+* XAUM (Matrixdock vault): [`0x23AE4fd8E7844cdBc97775496eBd0E8248656028`](https://bscscan.com/address/0x23AE4fd8E7844cdBc97775496eBd0E8248656028)
+* CASH+ (Asseto vault): [`0x1775504c5873e179Ea2f8ABFcE3861EC74D159bc`](https://bscscan.com/address/0x1775504c5873e179Ea2f8ABFcE3861EC74D159bc)
+* vceBTC (Solv (Ceffu custody) vault): [`0xAB7D138c6e6fF1bfD3ac871d0dB08f9442Ce927F`](https://bscscan.com/address/0xAB7D138c6e6fF1bfD3ac871d0dB08f9442Ce927F)
+* hBNB (Hash Global vault): [`0xa1EceF1e53410202E9Eea1f8Fe4E7B1C0081f770`](https://bscscan.com/address/0xa1EceF1e53410202E9Eea1f8Fe4E7B1C0081f770)
+* SolvBTC (Octagon vault): [`0x4aae823a6a0b376De6A78e74eCC5b079d38cBCf7`](https://bscscan.com/address/0x4aae823a6a0b376De6A78e74eCC5b079d38cBCf7)
+
 #### Liquidation whitelist
 
 Liquidation entry points on each vault are reachable only through the `LiquidationAdapter`, which keeps two independent, governance-managed mappings: one for health-based liquidators and one for overdue settlers (set via `setLiquidatorWhitelist` and `setSettlerWhitelist`). At the checkpoint, the Venus Critical Guardian multisig [`0x7B1AE5Ea599bC56734624b95589e7E8E64C351c9`](https://bscscan.com/address/0x7B1AE5Ea599bC56734624b95589e7E8E64C351c9) returned `true` in both mappings. The mappings are not enumerable, so this does not prove it is the only authorized address; reconstruct the update events and re-read the selected caller. The permissionless `repayBadDebt` path on each vault is independent of these mappings.
