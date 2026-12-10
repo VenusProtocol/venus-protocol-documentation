@@ -31,6 +31,9 @@ The Prime Liquidity Provider suffixes below are recorded-block observations from
 * Shortfall: [`0xf37530A8a810Fcb501AA0Ecd0B0699388F0F2209`](https://bscscan.com/address/0xf37530A8a810Fcb501AA0Ecd0B0699388F0F2209) (legacy / recovery-only; auctions paused at BNB block `118373320`)
 * VAI Unitroller: [`0x004065D34C6b18cE4370ced1CeBDE94865DbFAFE`](https://bscscan.com/address/0x004065D34C6b18cE4370ced1CeBDE94865DbFAFE)
 * VAI Vault Proxy: [`0x0667Eed0a0aAb930af74a3dfeDD263A73994f216`](https://bscscan.com/address/0x0667Eed0a0aAb930af74a3dfeDD263A73994f216)
+* VRT: [`0x5F84ce30DC3cF7909101C69086c50De191895883`](https://bscscan.com/address/0x5F84ce30DC3cF7909101C69086c50De191895883) (legacy token, convertible to XVS through the VRT Converter)
+* VRT Converter Proxy: [`0x92572fB60f4874d37917C53599cAe5b085B9Facd`](https://bscscan.com/address/0x92572fB60f4874d37917C53599cAe5b085B9Facd)
+* XVS Vesting Proxy: [`0xb28Dec7C7Ac80f4D0B6a1B711c39e444cDE8B2cE`](https://bscscan.com/address/0xb28Dec7C7Ac80f4D0B6a1B711c39e444cDE8B2cE)
 * vBNB Admin: [`0x9A7890534d9d91d473F28cB97962d176e2B65f1d`](https://bscscan.com/address/0x9A7890534d9d91d473F28cB97962d176e2B65f1d)
 
 ## BNB Chain Testnet (Test-only)
@@ -39,6 +42,7 @@ The Prime Liquidity Provider suffixes below are recorded-block observations from
 * XVS Vault Proxy: [`0x9aB56bAD2D7631B2A857ccf36d998232A8b82280`](https://testnet.bscscan.com/address/0x9aB56bAD2D7631B2A857ccf36d998232A8b82280)
 * XVS Store: [`0xDd8C124A63bFC2F7b06247879B3808FBC225880c`](https://testnet.bscscan.com/address/0xDd8C124A63bFC2F7b06247879B3808FBC225880c)
 * XVS Vault Treasury: [`0x317c6C4c9AA7F87170754DB08b4804dD689B68bF`](https://testnet.bscscan.com/address/0x317c6C4c9AA7F87170754DB08b4804dD689B68bF)
+* Prime (V1): [`0xe840F8EC2Dc50E7D22e5e2991975b9F6e34b62Ad`](https://testnet.bscscan.com/address/0xe840F8EC2Dc50E7D22e5e2991975b9F6e34b62Ad)
 * PrimeV2: [`0xeC22366d2572e52BCB29B50C905b945BA421B9b2`](https://testnet.bscscan.com/address/0xeC22366d2572e52BCB29B50C905b945BA421B9b2)
 * PrimeLeaderboard: [`0x1a4408613eec291f2d338F7A88E9D550fa9cD8dC`](https://testnet.bscscan.com/address/0x1a4408613eec291f2d338F7A88E9D550fa9cD8dC)
 * PrimeLens: [`0x71B429fCE1b2449a9EAE9c7Fc8896BE918F0D12D`](https://testnet.bscscan.com/address/0x71B429fCE1b2449a9EAE9c7Fc8896BE918F0D12D)
@@ -51,6 +55,9 @@ The Prime Liquidity Provider suffixes below are recorded-block observations from
 * Shortfall: [`0x503574a82fE2A9f968d355C8AAc1Ba0481859369`](https://testnet.bscscan.com/address/0x503574a82fE2A9f968d355C8AAc1Ba0481859369)
 * VAI Unitroller: [`0xf70C3C6b749BbAb89C081737334E74C9aFD4BE16`](https://testnet.bscscan.com/address/0xf70C3C6b749BbAb89C081737334E74C9aFD4BE16)
 * VAI Vault Proxy: [`0x7Db4f5cC3bBA3e12FF1F528D2e3417afb0a57118`](https://testnet.bscscan.com/address/0x7Db4f5cC3bBA3e12FF1F528D2e3417afb0a57118)
+* VRT: [`0x331F639B4F3CF6E391CD244e0b5027C5968Ec325`](https://testnet.bscscan.com/address/0x331F639B4F3CF6E391CD244e0b5027C5968Ec325)
+* VRT Converter Proxy: [`0xAb81e79F9607eC4C7b69Ab4f7cf6c0AF607aA131`](https://testnet.bscscan.com/address/0xAb81e79F9607eC4C7b69Ab4f7cf6c0AF607aA131)
+* XVS Vesting Proxy: [`0xcfa3a6bc934EcA22fa39e854c823cD3dE79D9BC8`](https://testnet.bscscan.com/address/0xcfa3a6bc934EcA22fa39e854c823cD3dE79D9BC8)
 * vBNB Admin: [`0x04109575c1dbB4ac2e59e60c783800ea10441BBe`](https://testnet.bscscan.com/address/0x04109575c1dbB4ac2e59e60c783800ea10441BBe)
 
 ## Ethereum mainnet
