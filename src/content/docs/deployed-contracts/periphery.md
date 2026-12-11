@@ -35,6 +35,9 @@ BNB Trade contracts are money-moving. `PositionAccount` below is the implementat
 - SentinelOracle: [`0xa4f2B03919BAAdCA80C31406412C7Ee059A579D3`](https://testnet.bscscan.com/address/0xa4f2B03919BAAdCA80C31406412C7Ee059A579D3)
 - EBrake: [`0x957c09e3Ac3d9e689244DC74307c94111FBa8B42`](https://testnet.bscscan.com/address/0x957c09e3Ac3d9e689244DC74307c94111FBa8B42)
 - CollateralGateway: [`0x1B6D1ff76beb57CF7C9B2e05BE16cb9529DCa2F9`](https://testnet.bscscan.com/address/0x1B6D1ff76beb57CF7C9B2e05BE16cb9529DCa2F9) (no proxy)
+- SmartDCA: [`0x55C571844021044F1E57d0D019e1d0A9541dc1e0`](https://testnet.bscscan.com/address/0x55C571844021044F1E57d0D019e1d0A9541dc1e0)
+- SmartDCAAdminLib: [`0x8af6E9510A148FA24946617218EA12B58e92EF16`](https://testnet.bscscan.com/address/0x8af6E9510A148FA24946617218EA12B58e92EF16)
+- SmartDCALens: [`0xd6EdED2BA1D6825F61C82c411C59a6C3b9DCF2E3`](https://testnet.bscscan.com/address/0xd6EdED2BA1D6825F61C82c411C59a6C3b9DCF2E3)
 
 ## Ethereum
 
