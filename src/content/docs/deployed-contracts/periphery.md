@@ -22,6 +22,7 @@ BNB Trade contracts are money-moving. `PositionAccount` below is the implementat
 - EBrake: [`0x35eBaBB99c7Fb7ba0C90bCc26e5d55Cdf89C23Ec`](https://bscscan.com/address/0x35eBaBB99c7Fb7ba0C90bCc26e5d55Cdf89C23Ec)
 - BStockPauseSentinel (proxy): [`0x0beAb536E620D094E1DddFe7f01D310F38390082`](https://bscscan.com/address/0x0beAb536E620D094E1DddFe7f01D310F38390082) (configured by [VIP-680](https://app.venus.io/#/governance/proposal/680?chainId=56))
 - CollateralGateway: [`0xd0F7B94BF06675D13e8bA9a2546835a1c32a80b8`](https://bscscan.com/address/0xd0F7B94BF06675D13e8bA9a2546835a1c32a80b8) (no proxy; source in venus-periphery [v1.3.0](https://github.com/VenusProtocol/venus-periphery/tree/v1.3.0/contracts/CollateralGateway) and on `main`)
+- PendlePTVaultAdapter (proxy): [`0x60Db419d8ea13C5827072Cf693D13cA1Ec6E0B4a`](https://bscscan.com/address/0x60Db419d8ea13C5827072Cf693D13cA1Ec6E0B4a)
 
 ## BNB Chain Testnet (Test-only)
 

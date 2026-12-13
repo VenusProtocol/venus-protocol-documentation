@@ -28,6 +28,16 @@ The mainnet vault list and states below are a checkpoint at BNB block `136339120
 * LTP vault, position token ID `6` (**MarginDeposited** at the checkpoint): [`0x90D44EcC98343ab3EFE3cBf8a5f0B94A138610FA`](https://bscscan.com/address/0x90D44EcC98343ab3EFE3cBf8a5f0B94A138610FA) — created by [VIP-682](https://app.venus.io/#/governance/proposal/682?chainId=56); USDT supplied against ctBTC collateral ([`0x578B847Fc479Ac4AAfA2F505BEf4f74Bf2e16228`](https://bscscan.com/address/0x578B847Fc479Ac4AAfA2F505BEf4f74Bf2e16228)), up to 1,000,000 USDT over a 90-day term at a 5.2% fixed borrow rate and 10% reserve factor.
 * Noon Capital vault, position token ID `7` (**WaitingForMargin** at the checkpoint): [`0x6859D261da1eF6D7dBdB1AE612B358b881346B12`](https://bscscan.com/address/0x6859D261da1eF6D7dBdB1AE612B358b881346B12) — created by [VIP-683](https://app.venus.io/#/governance/proposal/683?chainId=56); U supplied against sUSN collateral ([`0xdA67B4284609d2d48e5d10cfAc411572727dc1eD`](https://bscscan.com/address/0xdA67B4284609d2d48e5d10cfAc411572727dc1eD)), up to 1,000,000 U over a 30-day term at a 6% fixed borrow rate and 10% reserve factor.
 
+#### Collateral tokens
+
+The `collateralAsset` each vault's `institutionalConfig()` returns:
+
+* XAUM (Matrixdock vault): [`0x23AE4fd8E7844cdBc97775496eBd0E8248656028`](https://bscscan.com/address/0x23AE4fd8E7844cdBc97775496eBd0E8248656028)
+* CASH+ (Asseto vault): [`0x1775504c5873e179Ea2f8ABFcE3861EC74D159bc`](https://bscscan.com/address/0x1775504c5873e179Ea2f8ABFcE3861EC74D159bc)
+* vceBTC (Solv (Ceffu custody) vault): [`0xAB7D138c6e6fF1bfD3ac871d0dB08f9442Ce927F`](https://bscscan.com/address/0xAB7D138c6e6fF1bfD3ac871d0dB08f9442Ce927F)
+* hBNB (Hash Global vault): [`0xa1EceF1e53410202E9Eea1f8Fe4E7B1C0081f770`](https://bscscan.com/address/0xa1EceF1e53410202E9Eea1f8Fe4E7B1C0081f770)
+* SolvBTC (Octagon vault): [`0x4aae823a6a0b376De6A78e74eCC5b079d38cBCf7`](https://bscscan.com/address/0x4aae823a6a0b376De6A78e74eCC5b079d38cBCf7)
+
 #### Liquidation whitelist
 
 Liquidation entry points on each vault are reachable only through the `LiquidationAdapter`, which keeps two independent, governance-managed mappings: one for health-based liquidators and one for overdue settlers (set via `setLiquidatorWhitelist` and `setSettlerWhitelist`). At the checkpoint, these addresses returned `true` in both mappings: the Venus Critical Guardian multisig [`0x7B1AE5Ea599bC56734624b95589e7E8E64C351c9`](https://bscscan.com/address/0x7B1AE5Ea599bC56734624b95589e7E8E64C351c9), the Asseto liquidator [`0xfb4c772fe9D1FB57cf70c1aF3AD768B8e62cb8cd`](https://bscscan.com/address/0xfb4c772fe9D1FB57cf70c1aF3AD768B8e62cb8cd) ([VIP-655](https://app.venus.io/#/governance/proposal/655?chainId=56)), and the liquidator bot [`0x95780F943b6361FB11eEd893cf1237Dd9B3F54AF`](https://bscscan.com/address/0x95780F943b6361FB11eEd893cf1237Dd9B3F54AF) and the Venus Operational Fund multisig [`0xdc6E047f665c3Db94292Bb7fB412B25370db2029`](https://bscscan.com/address/0xdc6E047f665c3Db94292Bb7fB412B25370db2029) ([VIP-683](https://app.venus.io/#/governance/proposal/683?chainId=56)). The mappings are not enumerable, so this does not prove these are the only authorized addresses; reconstruct the update events and re-read the selected caller. The permissionless `repayBadDebt` path on each vault is independent of these mappings.

@@ -28,6 +28,8 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 * Comptroller Lens: [`0x989DaAa33b9557EacB2AF9885d7f3cd28eD52749`](https://bscscan.com/address/0x989DaAa33b9557EacB2AF9885d7f3cd28eD52749)
 * Venus Lens: [`0xe797804c5d4410777c70EF8769c4eB9C39BEF662`](https://bscscan.com/address/0xe797804c5d4410777c70EF8769c4eB9C39BEF662)
 * SwapRouter: [`0xde7E4f67Af577F29e5F3B995f9e67FD425F73621`](https://bscscan.com/address/0xde7E4f67Af577F29e5F3B995f9e67FD425F73621)
+* SwapRouterCorePool: [`0x8938E6dA30b59c1E27d5f70a94688A89F7c815a4`](https://bscscan.com/address/0x8938E6dA30b59c1E27d5f70a94688A89F7c815a4)
+* NativeTokenGateway: [`0x5143eb18aA057Cd8BC9734cCfD2651823e71585f`](https://bscscan.com/address/0x5143eb18aA057Cd8BC9734cCfD2651823e71585f)
 * Underlying tokens:
   * AAVE: [`0xfb6115445Bff7b52FeB98650C87f44907E58f802`](https://bscscan.com/address/0xfb6115445Bff7b52FeB98650C87f44907E58f802)
   * ADA: [`0x3EE2200Efb3400fAbB9AacF31297cBdD1d435D47`](https://bscscan.com/address/0x3EE2200Efb3400fAbB9AacF31297cBdD1d435D47)
@@ -81,6 +83,9 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
   * xSolvBTC: [`0x1346b618dC92810EC74163e4c27004c921D446a5`](https://bscscan.com/address/0x1346b618dC92810EC74163e4c27004c921D446a5)
   * XVS: [`0xcF6BB5389c92Bdda8a3747Ddb454cB7a64626C63`](https://bscscan.com/address/0xcF6BB5389c92Bdda8a3747Ddb454cB7a64626C63)
   * XAUM: [`0x23AE4fd8E7844cdBc97775496eBd0E8248656028`](https://bscscan.com/address/0x23AE4fd8E7844cdBc97775496eBd0E8248656028)
+  * CAN: [`0x20bff4bbEDa07536FF00e073bd8359E5D80D733d`](https://bscscan.com/address/0x20bff4bbEDa07536FF00e073bd8359E5D80D733d)
+  * UST: [`0x3d4350cD54aeF9f9b2C29435e0fa809957B3F30a`](https://bscscan.com/address/0x3d4350cD54aeF9f9b2C29435e0fa809957B3F30a)
+  * LUNA: [`0x156ab3346823B651294766e23e6Cf87254d68962`](https://bscscan.com/address/0x156ab3346823B651294766e23e6Cf87254d68962)
 * Markets:
   * vAAVE: [`0x26DA28954763B92139ED49283625ceCAf52C6f94`](https://bscscan.com/address/0x26DA28954763B92139ED49283625ceCAf52C6f94)
   * vADA: [`0x9A0AF7FDb2065Ce470D72664DE73cAE409dA28Ec`](https://bscscan.com/address/0x9A0AF7FDb2065Ce470D72664DE73cAE409dA28Ec)
@@ -134,18 +139,25 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
   * vxSolvBTC: [`0xd804dE60aFD05EE6B89aab5D152258fD461B07D5`](https://bscscan.com/address/0xd804dE60aFD05EE6B89aab5D152258fD461B07D5)
   * vXVS: [`0x151B1e2635A717bcDc836ECd6FbB62B674FE3E1D`](https://bscscan.com/address/0x151B1e2635A717bcDc836ECd6FbB62B674FE3E1D)
   * vXAUM: [`0x92e6Ea74a1A3047DabF4186405a21c7D63a0612A`](https://bscscan.com/address/0x92e6Ea74a1A3047DabF4186405a21c7D63a0612A)
+  * vCAN: [`0xeBD0070237a0713E8D94fEf1B728d3d993d290ef`](https://bscscan.com/address/0xeBD0070237a0713E8D94fEf1B728d3d993d290ef)
+  * vUST: [`0x78366446547D062f45b4C0f320cDaa6d710D87bb`](https://bscscan.com/address/0x78366446547D062f45b4C0f320cDaa6d710D87bb)
+  * vLUNA: [`0xb91A659E88B51474767CD97EF3196A3e7cEDD2c8`](https://bscscan.com/address/0xb91A659E88B51474767CD97EF3196A3e7cEDD2c8)
 
 ### BTC Pool (Legacy / exit-only)
 
 * Comptroller: [`0x9DF11376Cf28867E2B0741348044780FbB7cb1d6`](https://bscscan.com/address/0x9DF11376Cf28867E2B0741348044780FbB7cb1d6)
+* SwapRouter: [`0x70D06f42a463f0f398eCBc6abfDFbbd726626346`](https://bscscan.com/address/0x70D06f42a463f0f398eCBc6abfDFbbd726626346)
 * Underlying tokens:
   * BTCB: [`0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c`](https://bscscan.com/address/0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c)
+  * PT-SolvBTC.BBN-27MAR2025: [`0x541B5eEAC7D4434C8f87e2d32019d67611179606`](https://bscscan.com/address/0x541B5eEAC7D4434C8f87e2d32019d67611179606)
 * Markets:
   * vBTCB\_BTC: [`0x8F2AE20b25c327714248C95dFD3b02815cC82302`](https://bscscan.com/address/0x8F2AE20b25c327714248C95dFD3b02815cC82302)
+  * vPT-SolvBTC.BBN-27MAR2025\_BTC: [`0x02243F036897E3bE1cce1E540FA362fd58749149`](https://bscscan.com/address/0x02243F036897E3bE1cce1E540FA362fd58749149)
 
 ### DeFi Pool (Legacy / exit-only)
 
 * Comptroller: [`0x3344417c9360b963ca93A4e8305361AEde340Ab9`](https://bscscan.com/address/0x3344417c9360b963ca93A4e8305361AEde340Ab9)
+* SwapRouter: [`0x47bEe99BD8Cf5D8d7e815e2D2a3E2985CBCcC04b`](https://bscscan.com/address/0x47bEe99BD8Cf5D8d7e815e2D2a3E2985CBCcC04b)
 * Underlying tokens:
   * ALPACA: [`0x8F0528cE5eF7B51152A59745bEfDD91D97091d2F`](https://bscscan.com/address/0x8F0528cE5eF7B51152A59745bEfDD91D97091d2F)
   * ANKR: [`0xf307910A4c7bbc79691fD374889b36d8531B08e3`](https://bscscan.com/address/0xf307910A4c7bbc79691fD374889b36d8531B08e3)
@@ -168,6 +180,7 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### GameFi Pool (Legacy / exit-only)
 
 * Comptroller: [`0x1b43ea8622e76627B81665B1eCeBB4867566B963`](https://bscscan.com/address/0x1b43ea8622e76627B81665B1eCeBB4867566B963)
+* SwapRouter: [`0x9B15462a79D0948BdDF679E0E5a9841C44aAFB7A`](https://bscscan.com/address/0x9B15462a79D0948BdDF679E0E5a9841C44aAFB7A)
 * Underlying tokens:
   * FLOKI: [`0xfb5B838b6cfEEdC2873aB27866079AC55363D37E`](https://bscscan.com/address/0xfb5B838b6cfEEdC2873aB27866079AC55363D37E)
   * RACA: [`0x12BB890508c125661E03b09EC06E404bc9289040`](https://bscscan.com/address/0x12BB890508c125661E03b09EC06E404bc9289040)
@@ -182,6 +195,7 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### Liquid Staked BNB Pool (Legacy / exit-only)
 
 * Comptroller: [`0xd933909A4a2b7A4638903028f44D1d38ce27c352`](https://bscscan.com/address/0xd933909A4a2b7A4638903028f44D1d38ce27c352)
+* SwapRouter: [`0x5f0ce69Aa564468492e860e8083BB001e4eb8d56`](https://bscscan.com/address/0x5f0ce69Aa564468492e860e8083BB001e4eb8d56)
 * NativeTokenGateway:[`0x24896601A4bf1b6a27E51Cb3eff750Bd9FE00d08`](https://bscscan.com/address/0x24896601A4bf1b6a27E51Cb3eff750Bd9FE00d08)
 * Underlying tokens:
   * ankrBNB: [`0x52F24a5e03aee338Da5fd9Df68D2b6FAe1178827`](https://bscscan.com/address/0x52F24a5e03aee338Da5fd9Df68D2b6FAe1178827)
@@ -203,6 +217,7 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### Liquid Staked ETH Pool (Legacy / exit-only)
 
 * Comptroller: [`0xBE609449Eb4D76AD8545f957bBE04b596E8fC529`](https://bscscan.com/address/0xBE609449Eb4D76AD8545f957bBE04b596E8fC529)
+* SwapRouter: [`0xfb4A3c6D25B4f66C103B4CD0C0D58D24D6b51dC1`](https://bscscan.com/address/0xfb4A3c6D25B4f66C103B4CD0C0D58D24D6b51dC1)
 * Underlying tokens:
   * ETH: [`0x2170Ed0880ac9A755fd29B2688956BD959F933F8`](https://bscscan.com/address/0x2170Ed0880ac9A755fd29B2688956BD959F933F8)
   * weETH: [`0x04C0599Ae5A44757c0af6F9eC3b93da8976c150A`](https://bscscan.com/address/0x04C0599Ae5A44757c0af6F9eC3b93da8976c150A)
@@ -215,6 +230,7 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### Meme Pool (Legacy / exit-only)
 
 * Comptroller: [`0x33B6fa34cd23e5aeeD1B112d5988B026b8A5567d`](https://bscscan.com/address/0x33B6fa34cd23e5aeeD1B112d5988B026b8A5567d)
+* SwapRouter: [`0x9Db0CBD9A73339949f98C5E6a51e036d0dEaFf21`](https://bscscan.com/address/0x9Db0CBD9A73339949f98C5E6a51e036d0dEaFf21)
 * Underlying tokens:
   * BabyDoge: [`0xc748673057861a797275CD8A068AbB95A902e8de`](https://bscscan.com/address/0xc748673057861a797275CD8A068AbB95A902e8de)
   * USDT: [`0x55d398326f99059fF775485246999027B3197955`](https://bscscan.com/address/0x55d398326f99059fF775485246999027B3197955)
@@ -225,6 +241,7 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### Stablecoin Pool (Legacy / exit-only)
 
 * Comptroller: [`0x94c1495cD4c557f1560Cbd68EAB0d197e6291571`](https://bscscan.com/address/0x94c1495cD4c557f1560Cbd68EAB0d197e6291571)
+* SwapRouter: [`0xBBd8E2b5d69fcE9Aaa599c50F0f0960AA58B32aA`](https://bscscan.com/address/0xBBd8E2b5d69fcE9Aaa599c50F0f0960AA58B32aA)
 * Underlying tokens:
   * EURA: [`0x12f31B73D812C6Bb0d735a218c086d44D5fe5f89`](https://bscscan.com/address/0x12f31B73D812C6Bb0d735a218c086d44D5fe5f89)
   * lisUSD: [`0x0782b6d8c4551B9760e74c0545a9bCD90bdc41E5`](https://bscscan.com/address/0x0782b6d8c4551B9760e74c0545a9bCD90bdc41E5)
@@ -239,6 +256,7 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### Tron Pool (Legacy / exit-only)
 
 * Comptroller: [`0x23b4404E4E5eC5FF5a6FFb70B7d14E3FabF237B0`](https://bscscan.com/address/0x23b4404E4E5eC5FF5a6FFb70B7d14E3FabF237B0)
+* SwapRouter: [`0xacD270Ed7DFd4466Bd931d84fe5B904080E28Bfc`](https://bscscan.com/address/0xacD270Ed7DFd4466Bd931d84fe5B904080E28Bfc)
 * Underlying tokens:
   * BTT: [`0x352Cb5E19b12FC216548a2677bD0fce83BaE434B`](https://bscscan.com/address/0x352Cb5E19b12FC216548a2677bD0fce83BaE434B)
   * TRX: [`0xCE7de646e7208a4Ef112cb6ed5038FA6cC6b12e3`](https://bscscan.com/address/0xCE7de646e7208a4Ef112cb6ed5038FA6cC6b12e3)
@@ -350,6 +368,7 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
   * weETHs: [`0x917ceE801a67f933F2e6b33fC0cD1ED2d5909D88`](https://etherscan.io/address/0x917ceE801a67f933F2e6b33fC0cD1ED2d5909D88)
   * WETH: [`0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2`](https://etherscan.io/address/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2)
   * wstETH: [`0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0`](https://etherscan.io/address/0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0)
+  * PT-weETH-26DEC2024: [`0x6ee2b5E19ECBa773a352E5B21415Dc419A700d1d`](https://etherscan.io/address/0x6ee2b5E19ECBa773a352E5B21415Dc419A700d1d)
 * Markets:
   * vezETH\_LiquidStakedETH: [`0xA854D35664c658280fFf27B6eDC6C4195c3229B3`](https://etherscan.io/address/0xA854D35664c658280fFf27B6eDC6C4195c3229B3)
   * vpufETH\_LiquidStakedETH: [`0xE0ee5dDeBFe0abe0a4Af50299D68b74Cec31668e`](https://etherscan.io/address/0xE0ee5dDeBFe0abe0a4Af50299D68b74Cec31668e)
@@ -359,11 +378,12 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
   * vweETHs\_LiquidStakedETH: [`0xEF26C64bC06A8dE4CA5D31f119835f9A1d9433b9`](https://etherscan.io/address/0xEF26C64bC06A8dE4CA5D31f119835f9A1d9433b9)
   * vWETH\_LiquidStakedETH: [`0xc82780Db1257C788F262FBbDA960B3706Dfdcaf2`](https://etherscan.io/address/0xc82780Db1257C788F262FBbDA960B3706Dfdcaf2)
   * vwstETH\_LiquidStakedETH: [`0x4a240F0ee138697726C8a3E43eFE6Ac3593432CB`](https://etherscan.io/address/0x4a240F0ee138697726C8a3E43eFE6Ac3593432CB)
+  * vPT-weETH-26DEC2024\_LiquidStakedETH: [`0x76697f8eaeA4bE01C678376aAb97498Ee8f80D5C`](https://etherscan.io/address/0x76697f8eaeA4bE01C678376aAb97498Ee8f80D5C)
 
 ## opBNB Chain Mainnet
 
 * PoolRegistry: [`0x345a030Ad22e2317ac52811AC41C1A63cfa13aEe`](https://opbnbscan.com/address/0x345a030Ad22e2317ac52811AC41C1A63cfa13aEe)
-* PoolLens: [`0x2Ed744F6E722aa5E41E67267774b386D244e5e4e`](https://opbnbscan.com/address/0x2Ed744F6E722aa5E41E67267774b386D244e5e4e)
+* PoolLens: [`0xA21E48d143818aB0b5231542A486609dFcc20Ee8`](https://opbnbscan.com/address/0xA21E48d143818aB0b5231542A486609dFcc20Ee8)
 * DefaultProxyAdmin: [`0xF77bD1D893F67b3EB2Cd256239c98Ba3F238fb52`](https://opbnbscan.com/address/0xF77bD1D893F67b3EB2Cd256239c98Ba3F238fb52)
 * Comptroller Beacon: [`0x11C3e19236ce17729FC66b74B537de00C54d44e7`](https://opbnbscan.com/address/0x11C3e19236ce17729FC66b74B537de00C54d44e7)
 * VToken Beacon: [`0xfeD1d3a13597c5aBc893Af41ED5cb17e64c847c7`](https://opbnbscan.com/address/0xfeD1d3a13597c5aBc893Af41ED5cb17e64c847c7)
@@ -542,7 +562,7 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ## BNB Chain Testnet (Test-only)
 
 * PoolRegistry: [`0xC85491616Fa949E048F3aAc39fbf5b0703800667`](https://testnet.bscscan.com/address/0xC85491616Fa949E048F3aAc39fbf5b0703800667)
-* PoolLens: [`0x166C45bCCE54166Ecf9bCDF8d2EC562014A06048`](https://testnet.bscscan.com/address/0x166C45bCCE54166Ecf9bCDF8d2EC562014A06048)
+* PoolLens: [`0xD9142f79C3aDF8A5B86594Bd012d828e5B39bB78`](https://testnet.bscscan.com/address/0xD9142f79C3aDF8A5B86594Bd012d828e5B39bB78)
 * DefaultProxyAdmin: [`0x7877ffd62649b6a1557b55d4c20fcbab17344c91`](https://testnet.bscscan.com/address/0x7877ffd62649b6a1557b55d4c20fcbab17344c91)
 * Comptroller Beacon: [`0xdDDD7725C073105fB2AbfCbdeC16708fC4c24B74`](https://testnet.bscscan.com/address/0xdDDD7725C073105fB2AbfCbdeC16708fC4c24B74)
 * VToken Beacon: [`0xBF85A90673E61956f8c79b9150BAB7893b791bDd`](https://testnet.bscscan.com/address/0xBF85A90673E61956f8c79b9150BAB7893b791bDd)
@@ -553,6 +573,8 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 * Comptroller Lens: [`0x671c262a4FA3A408C303279600D664f91bf57Fd2`](https://testnet.bscscan.com/address/0x671c262a4FA3A408C303279600D664f91bf57Fd2)
 * Venus Lens: [`0x01c4Ef2dD3327eee5F8dd29D825aDe730f225680`](https://testnet.bscscan.com/address/0x01c4Ef2dD3327eee5F8dd29D825aDe730f225680)
 * SwapRouter: [`0xd3F226acA3210990DBA3f410b74E36b08F31FCf2`](https://testnet.bscscan.com/address/0xd3F226acA3210990DBA3f410b74E36b08F31FCf2)
+* SwapRouterCorePool: [`0x83edf1deE1B730b7e8e13C00ba76027D63a51ac0`](https://testnet.bscscan.com/address/0x83edf1deE1B730b7e8e13C00ba76027D63a51ac0)
+* NativeTokenGateway: [`0xF34AAfc540Adc827A84736553BD29DE87a117558`](https://testnet.bscscan.com/address/0xF34AAfc540Adc827A84736553BD29DE87a117558)
 * Underlying tokens:
   * AAVE: [`0x4B7268FC7C727B88c5Fc127D41b491BfAe63e144`](https://testnet.bscscan.com/address/0x4B7268FC7C727B88c5Fc127D41b491BfAe63e144)
   * ADA: [`0xcD34BC54106bd45A04Ed99EBcC2A6a3e70d7210F`](https://testnet.bscscan.com/address/0xcD34BC54106bd45A04Ed99EBcC2A6a3e70d7210F)
@@ -595,6 +617,14 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
   * XRP: [`0x3022A32fdAdB4f02281E8Fab33e0A6811237aab0`](https://testnet.bscscan.com/address/0x3022A32fdAdB4f02281E8Fab33e0A6811237aab0)
   * xSolvBTC: [`0x3ea87323806586A0282b50377e0FEa76070F532B`](https://testnet.bscscan.com/address/0x3ea87323806586A0282b50377e0FEa76070F532B)
   * XVS: [`0xB9e0E753630434d7863528cc73CB7AC638a7c8ff`](https://testnet.bscscan.com/address/0xB9e0E753630434d7863528cc73CB7AC638a7c8ff)
+  * UST: [`0x5A79efD958432E72211ee73D5DDFa9bc8f248b5F`](https://testnet.bscscan.com/address/0x5A79efD958432E72211ee73D5DDFa9bc8f248b5F)
+  * LUNA: [`0xf36160EC62E3B191EA375dadfe465E8Fa1F8CabB`](https://testnet.bscscan.com/address/0xf36160EC62E3B191EA375dadfe465E8Fa1F8CabB)
+  * wBETH: [`0x9c37E59Ba22c4320547F00D4f1857AF1abd1Dd6f`](https://testnet.bscscan.com/address/0x9c37E59Ba22c4320547F00D4f1857AF1abd1Dd6f)
+  * XAUM: [`0xd2e2575c24302C82d38A9079c85722e0D0C0D2cD`](https://testnet.bscscan.com/address/0xd2e2575c24302C82d38A9079c85722e0D0C0D2cD)
+  * TSLAB: [`0x10d63B1203E5A0719AbbE927C8BFc87135b2F129`](https://testnet.bscscan.com/address/0x10d63B1203E5A0719AbbE927C8BFc87135b2F129)
+  * NVDAB: [`0x8A7d8589A597619A7842d3BC284b9a5a276FaE56`](https://testnet.bscscan.com/address/0x8A7d8589A597619A7842d3BC284b9a5a276FaE56)
+  * SPCXB: [`0x6D9e91cB766259af42619c14c994E694E57e6E85`](https://testnet.bscscan.com/address/0x6D9e91cB766259af42619c14c994E694E57e6E85)
+  * vhTUSD: [`0x1fdD7eAFC771DA154B67Ca372FB80Ff78D7774D2`](https://testnet.bscscan.com/address/0x1fdD7eAFC771DA154B67Ca372FB80Ff78D7774D2)
 * Markets:
   * vAAVE: [`0x714db6c38A17883964B68a07d56cE331501d9eb6`](https://testnet.bscscan.com/address/0x714db6c38A17883964B68a07d56cE331501d9eb6)
   * vADA: [`0x37C28DE42bA3d22217995D146FC684B2326Ede64`](https://testnet.bscscan.com/address/0x37C28DE42bA3d22217995D146FC684B2326Ede64)
@@ -637,10 +667,19 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
   * vXRP: [`0x488aB2826a154da01CC4CC16A8C83d4720D3cA2C`](https://testnet.bscscan.com/address/0x488aB2826a154da01CC4CC16A8C83d4720D3cA2C)
   * vxSolvBTC: [`0x97cB97B05697c377C0bd09feDce67DBd86B7aB1e`](https://testnet.bscscan.com/address/0x97cB97B05697c377C0bd09feDce67DBd86B7aB1e)
   * vXVS: [`0x6d6F697e34145Bb95c54E77482d97cc261Dc237E`](https://testnet.bscscan.com/address/0x6d6F697e34145Bb95c54E77482d97cc261Dc237E)
+  * vUST: [`0xF206af85BC2761c4F876d27Bd474681CfB335EfA`](https://testnet.bscscan.com/address/0xF206af85BC2761c4F876d27Bd474681CfB335EfA)
+  * vLUNA: [`0x9C3015191d39cF1930F92EB7e7BCbd020bCA286a`](https://testnet.bscscan.com/address/0x9C3015191d39cF1930F92EB7e7BCbd020bCA286a)
+  * vXAUM: [`0xc93CBF6CA7F3124737F2f4daDa8dBBC7be56d125`](https://testnet.bscscan.com/address/0xc93CBF6CA7F3124737F2f4daDa8dBBC7be56d125)
+  * vTSLAB: [`0x3Ed56f6937fc8549f9325405d1e8E650739647Fa`](https://testnet.bscscan.com/address/0x3Ed56f6937fc8549f9325405d1e8E650739647Fa)
+  * vNVDAB: [`0x9e1ECb2671AfabE9eaAA2e74Cb2318a9b6A2Eb5d`](https://testnet.bscscan.com/address/0x9e1ECb2671AfabE9eaAA2e74Cb2318a9b6A2Eb5d)
+  * vSPCXB: [`0x05B2EC5B7437FB188175bf440e3EB36af79fe319`](https://testnet.bscscan.com/address/0x05B2EC5B7437FB188175bf440e3EB36af79fe319)
+  * vvhTUSD: [`0xc9cc8D6F8dE76943B8f34C8aA730A0e892322f28`](https://testnet.bscscan.com/address/0xc9cc8D6F8dE76943B8f34C8aA730A0e892322f28)
+  * vvhTUSD: [`0xa7CB7C1cf9C31fC077Fd7c6dEa30119Bec796f1D`](https://testnet.bscscan.com/address/0xa7CB7C1cf9C31fC077Fd7c6dEa30119Bec796f1D)
 
 ### BTC Pool
 
 * Comptroller: [`0xfE87008bf29DeCACC09a75FaAc2d128367D46e7a`](https://testnet.bscscan.com/address/0xfE87008bf29DeCACC09a75FaAc2d128367D46e7a)
+* SwapRouter: [`0x98C108285E389A5a12EdDa585b70b30C786AFb86`](https://testnet.bscscan.com/address/0x98C108285E389A5a12EdDa585b70b30C786AFb86)
 * Underlying tokens:
   * BTCB: [`0xA808e341e8e723DC6BA0Bb5204Bafc2330d7B8e4`](https://testnet.bscscan.com/address/0xA808e341e8e723DC6BA0Bb5204Bafc2330d7B8e4)
   * PT-SolvBTC-27MAR2025.BBN: [`0x964Ea3dC70Ee5b35Ea881cf8416B7a5F50E13f56`](https://testnet.bscscan.com/address/0x964Ea3dC70Ee5b35Ea881cf8416B7a5F50E13f56)
@@ -651,6 +690,16 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### DeFi Pool
 
 * Comptroller: [`0x23a73971A6B9f6580c048B9CB188869B2A2aA2aD`](https://testnet.bscscan.com/address/0x23a73971A6B9f6580c048B9CB188869B2A2aA2aD)
+* SwapRouter: [`0x89Bc8dFe0Af08b60ec285071d133FCdfa9B3C08e`](https://testnet.bscscan.com/address/0x89Bc8dFe0Af08b60ec285071d133FCdfa9B3C08e)
+* Underlying tokens:
+  * ankrBNB: [`0x5269b7558D3d5E113010Ef1cFF0901c367849CC9`](https://testnet.bscscan.com/address/0x5269b7558D3d5E113010Ef1cFF0901c367849CC9)
+  * BSW: [`0x7FCC76fc1F573d8Eb445c236Cc282246bC562bCE`](https://testnet.bscscan.com/address/0x7FCC76fc1F573d8Eb445c236Cc282246bC562bCE)
+  * ALPACA: [`0x6923189d91fdF62dBAe623a55273F1d20306D9f2`](https://testnet.bscscan.com/address/0x6923189d91fdF62dBAe623a55273F1d20306D9f2)
+  * USDT: [`0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c`](https://testnet.bscscan.com/address/0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c)
+  * USDD: [`0x2E2466e22FcbE0732Be385ee2FBb9C59a1098382`](https://testnet.bscscan.com/address/0x2E2466e22FcbE0732Be385ee2FBb9C59a1098382)
+  * ANKR: [`0xe4a90EB942CF2DA7238e8F6cC9EF510c49FC8B4B`](https://testnet.bscscan.com/address/0xe4a90EB942CF2DA7238e8F6cC9EF510c49FC8B4B)
+  * TWT: [`0xb99C6B26Fdf3678c6e2aff8466E3625a0e7182f8`](https://testnet.bscscan.com/address/0xb99C6B26Fdf3678c6e2aff8466E3625a0e7182f8)
+  * PLANET: [`0x52b4E1A2ba407813F829B4b3943A1e57768669A9`](https://testnet.bscscan.com/address/0x52b4E1A2ba407813F829B4b3943A1e57768669A9)
 * Markets:
   * vALPACA\_DeFi: [`0xb7caC5Ef82cb7f9197ee184779bdc52c5490C02a`](https://testnet.bscscan.com/address/0xb7caC5Ef82cb7f9197ee184779bdc52c5490C02a)
   * vANKR\_DeFi: [`0xb677e080148368EeeE70fA3865d07E92c6500174`](https://testnet.bscscan.com/address/0xb677e080148368EeeE70fA3865d07E92c6500174)
@@ -664,6 +713,12 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### GameFi Pool
 
 * Comptroller: [`0x1F4f0989C51f12DAcacD4025018176711f3Bf289`](https://testnet.bscscan.com/address/0x1F4f0989C51f12DAcacD4025018176711f3Bf289)
+* SwapRouter: [`0x5D254Bc7c7f2670395B9E0716C21249083D41a4f`](https://testnet.bscscan.com/address/0x5D254Bc7c7f2670395B9E0716C21249083D41a4f)
+* Underlying tokens:
+  * RACA: [`0xD60cC803d888A3e743F21D0bdE4bF2cAfdEA1F26`](https://testnet.bscscan.com/address/0xD60cC803d888A3e743F21D0bdE4bF2cAfdEA1F26)
+  * FLOKI: [`0xb22cF15FBc089d470f8e532aeAd2baB76bE87c88`](https://testnet.bscscan.com/address/0xb22cF15FBc089d470f8e532aeAd2baB76bE87c88)
+  * USDT: [`0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c`](https://testnet.bscscan.com/address/0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c)
+  * USDD: [`0x2E2466e22FcbE0732Be385ee2FBb9C59a1098382`](https://testnet.bscscan.com/address/0x2E2466e22FcbE0732Be385ee2FBb9C59a1098382)
 * Markets:
   * vFLOKI\_GameFi: [`0xef470AbC365F88e4582D8027172a392C473A5B53`](https://testnet.bscscan.com/address/0xef470AbC365F88e4582D8027172a392C473A5B53)
   * vRACA\_GameFi: [`0x1958035231E125830bA5d17D168cEa07Bb42184a`](https://testnet.bscscan.com/address/0x1958035231E125830bA5d17D168cEa07Bb42184a)
@@ -673,7 +728,18 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### Liquid Staked BNB Pool
 
 * Comptroller: [`0x596B11acAACF03217287939f88d63b51d3771704`](https://testnet.bscscan.com/address/0x596B11acAACF03217287939f88d63b51d3771704)
+* SwapRouter: [`0xb16792E90d6478DaBbd0144e13f41CeA21ACE116`](https://testnet.bscscan.com/address/0xb16792E90d6478DaBbd0144e13f41CeA21ACE116)
 * NativeTokenGateway: [`0xCf4C75398DaD73f16c762026144a1496f6869CD1`](https://testnet.bscscan.com/address/0xCf4C75398DaD73f16c762026144a1496f6869CD1)
+* Underlying tokens:
+  * ankrBNB: [`0x5269b7558D3d5E113010Ef1cFF0901c367849CC9`](https://testnet.bscscan.com/address/0x5269b7558D3d5E113010Ef1cFF0901c367849CC9)
+  * BNBx: [`0x327d6E6FAC0228070884e913263CFF9eFed4a2C8`](https://testnet.bscscan.com/address/0x327d6E6FAC0228070884e913263CFF9eFed4a2C8)
+  * stkBNB: [`0x2999C176eBf66ecda3a646E70CeB5FF4d5fCFb8C`](https://testnet.bscscan.com/address/0x2999C176eBf66ecda3a646E70CeB5FF4d5fCFb8C)
+  * WBNB: [`0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd`](https://testnet.bscscan.com/address/0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd)
+  * USDT: [`0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c`](https://testnet.bscscan.com/address/0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c)
+  * USDD: [`0x2E2466e22FcbE0732Be385ee2FBb9C59a1098382`](https://testnet.bscscan.com/address/0x2E2466e22FcbE0732Be385ee2FBb9C59a1098382)
+  * SnBNB: [`0xd2aF6A916Bc77764dc63742BC30f71AF4cF423F4`](https://testnet.bscscan.com/address/0xd2aF6A916Bc77764dc63742BC30f71AF4cF423F4)
+  * PT-clisBNB-24APR2025: [`0x14AECeEc177085fd09EA07348B4E1F7Fcc030fA1`](https://testnet.bscscan.com/address/0x14AECeEc177085fd09EA07348B4E1F7Fcc030fA1)
+  * asBNB: [`0xc625f060ad25f4A6c2d9eBF30C133dB61B7AF072`](https://testnet.bscscan.com/address/0xc625f060ad25f4A6c2d9eBF30C133dB61B7AF072)
 * Markets:
   * vankrBNB\_LiquidStakedBNB: [`0x57a664Dd7f1dE19545fEE9c86C949e3BF43d6D47`](https://testnet.bscscan.com/address/0x57a664Dd7f1dE19545fEE9c86C949e3BF43d6D47)
   * vasBNB\_LiquidStakedBNB: [`0xc9D979AA6F3bE732A53a27188D74e929FD107187`](https://testnet.bscscan.com/address/0xc9D979AA6F3bE732A53a27188D74e929FD107187)
@@ -682,10 +748,13 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
   * vslisBNB\_LiquidStakedBNB: [`0xeffE7874C345aE877c1D893cd5160DDD359b24dA`](https://testnet.bscscan.com/address/0xeffE7874C345aE877c1D893cd5160DDD359b24dA)
   * vstkBNB\_LiquidStakedBNB: [`0x75aa42c832a8911B77219DbeBABBB40040d16987`](https://testnet.bscscan.com/address/0x75aa42c832a8911B77219DbeBABBB40040d16987)
   * vWBNB\_LiquidStakedBNB: [`0x231dED0Dfc99634e52EE1a1329586bc970d773b3`](https://testnet.bscscan.com/address/0x231dED0Dfc99634e52EE1a1329586bc970d773b3)
+  * vUSDT\_LiquidStakedBNB: [`0x2197d02cC9cd1ad51317A0a85A656a0c82383A7c`](https://testnet.bscscan.com/address/0x2197d02cC9cd1ad51317A0a85A656a0c82383A7c)
+  * vUSDD\_LiquidStakedBNB: [`0xD5b20708d8f0FcA52cb609938D0594C4e32E5DaD`](https://testnet.bscscan.com/address/0xD5b20708d8f0FcA52cb609938D0594C4e32E5DaD)
 
 ### Liquid Staked ETH Pool
 
 * Comptroller: [`0xC7859B809Ed5A2e98659ab5427D5B69e706aE26b`](https://testnet.bscscan.com/address/0xC7859B809Ed5A2e98659ab5427D5B69e706aE26b)
+* SwapRouter: [`0x4A73EbD3dcA511CF3574768BD6184747342C23f2`](https://testnet.bscscan.com/address/0x4A73EbD3dcA511CF3574768BD6184747342C23f2)
 * Underlying tokens:
   * ETH: [`0x98f7A83361F7Ac8765CcEBAB1425da6b341958a7`](https://testnet.bscscan.com/address/0x98f7A83361F7Ac8765CcEBAB1425da6b341958a7)
   * weETH: [`0x7df9372096c8ca2401f30B3dF931bEFF493f1FdC`](https://testnet.bscscan.com/address/0x7df9372096c8ca2401f30B3dF931bEFF493f1FdC)
@@ -698,6 +767,7 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### Meme Pool
 
 * Comptroller: [`0x92e8E3C202093A495e98C10f9fcaa5Abe288F74A`](https://testnet.bscscan.com/address/0x92e8E3C202093A495e98C10f9fcaa5Abe288F74A)
+* SwapRouter: [`0x18995825f033F33fa30CF59c117aD21ff6BdB48c`](https://testnet.bscscan.com/address/0x18995825f033F33fa30CF59c117aD21ff6BdB48c)
 * Underlying tokens:
   * BabyDoge: [`0x4FA37fFA9f36Ec0e0e685C06a7bF169bb50409ce`](https://testnet.bscscan.com/address/0x4FA37fFA9f36Ec0e0e685C06a7bF169bb50409ce)
   * USDT: [`0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c`](https://testnet.bscscan.com/address/0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c)
@@ -708,6 +778,12 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### Stablecoin Pool
 
 * Comptroller:  [`0x10b57706AD2345e590c2eA4DC02faef0d9f5b08B`](https://testnet.bscscan.com/address/0x10b57706AD2345e590c2eA4DC02faef0d9f5b08B)
+* SwapRouter: [`0x8Ff3c0a74b4CBD4dFA3A35Cca756490bE351F936`](https://testnet.bscscan.com/address/0x8Ff3c0a74b4CBD4dFA3A35Cca756490bE351F936)
+* Underlying tokens:
+  * HAY: [`0xe73774DfCD551BF75650772dC2cC56a2B6323453`](https://testnet.bscscan.com/address/0xe73774DfCD551BF75650772dC2cC56a2B6323453)
+  * USDT: [`0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c`](https://testnet.bscscan.com/address/0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c)
+  * USDD: [`0x2E2466e22FcbE0732Be385ee2FBb9C59a1098382`](https://testnet.bscscan.com/address/0x2E2466e22FcbE0732Be385ee2FBb9C59a1098382)
+  * agEUR: [`0x63061de4A25f24279AAab80400040684F92Ee319`](https://testnet.bscscan.com/address/0x63061de4A25f24279AAab80400040684F92Ee319)
 * Markets:
   * VToken lisUSD: [`0x170d3b2da05cc2124334240fB34ad1359e34C562`](https://testnet.bscscan.com/address/0x170d3b2da05cc2124334240fB34ad1359e34C562)
   * VToken vUSDD: [`0x899dDf81DfbbF5889a16D075c352F2b959Dd24A4`](https://testnet.bscscan.com/address/0x899dDf81DfbbF5889a16D075c352F2b959Dd24A4)
@@ -720,6 +796,13 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### Tron Pool
 
 * Comptroller: [`0x11537D023f489E4EF0C7157cc729C7B69CbE0c97`](https://testnet.bscscan.com/address/0x11537D023f489E4EF0C7157cc729C7B69CbE0c97)
+* SwapRouter: [`0x1D8cA5AFB88F07489786A3d2E0FF50F3F9314d97`](https://testnet.bscscan.com/address/0x1D8cA5AFB88F07489786A3d2E0FF50F3F9314d97)
+* Underlying tokens:
+  * BTT: [`0xE98344A7c691B200EF47c9b8829110087D832C64`](https://testnet.bscscan.com/address/0xE98344A7c691B200EF47c9b8829110087D832C64)
+  * WIN: [`0x2E6Af3f3F059F43D764060968658c9F3c8f9479D`](https://testnet.bscscan.com/address/0x2E6Af3f3F059F43D764060968658c9F3c8f9479D)
+  * TRX: [`0x7D21841DC10BA1C5797951EFc62fADBBDD06704B`](https://testnet.bscscan.com/address/0x7D21841DC10BA1C5797951EFc62fADBBDD06704B)
+  * USDT: [`0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c`](https://testnet.bscscan.com/address/0xA11c8D9DC9b66E209Ef60F0C8D969D3CD988782c)
+  * USDD: [`0x2E2466e22FcbE0732Be385ee2FBb9C59a1098382`](https://testnet.bscscan.com/address/0x2E2466e22FcbE0732Be385ee2FBb9C59a1098382)
 * Markets:
   * vBTT\_Tron: [`0x47793540757c6E6D84155B33cd8D9535CFdb9334`](https://testnet.bscscan.com/address/0x47793540757c6E6D84155B33cd8D9535CFdb9334)
   * vTRX\_Tron: [`0x410286c43a525E1DCC7468a9B091C111C8324cd1`](https://testnet.bscscan.com/address/0x410286c43a525E1DCC7468a9B091C111C8324cd1)
@@ -739,6 +822,32 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 
 * Comptroller: [`0x7Aa39ab4BcA897F403425C9C6FDbd0f882Be0D70`](https://sepolia.etherscan.io/address/0x7Aa39ab4BcA897F403425C9C6FDbd0f882Be0D70)
 * NativeTokenGateway: [`0xb8fD67f215117FADeF06447Af31590309750529D`](https://sepolia.etherscan.io/address/0xb8fD67f215117FADeF06447Af31590309750529D)
+* Underlying tokens:
+  * WBTC: [`0x92A2928f5634BEa89A195e7BeCF0f0FEEDAB885b`](https://sepolia.etherscan.io/address/0x92A2928f5634BEa89A195e7BeCF0f0FEEDAB885b)
+  * WETH: [`0x7b79995e5f793A07Bc00c21412e50Ecae098E7f9`](https://sepolia.etherscan.io/address/0x7b79995e5f793A07Bc00c21412e50Ecae098E7f9)
+  * USDC: [`0x772d68929655ce7234C8C94256526ddA66Ef641E`](https://sepolia.etherscan.io/address/0x772d68929655ce7234C8C94256526ddA66Ef641E)
+  * USDT: [`0x8d412FD0bc5d826615065B931171Eed10F5AF266`](https://sepolia.etherscan.io/address/0x8d412FD0bc5d826615065B931171Eed10F5AF266)
+  * crvUSD: [`0x36421d873abCa3E2bE6BB3c819C0CF26374F63b6`](https://sepolia.etherscan.io/address/0x36421d873abCa3E2bE6BB3c819C0CF26374F63b6)
+  * CRV: [`0x2c78EF7eab67A6e0C9cAa6f2821929351bdDF3d3`](https://sepolia.etherscan.io/address/0x2c78EF7eab67A6e0C9cAa6f2821929351bdDF3d3)
+  * DAI: [`0x75236711d42D0f7Ba91E03fdCe0C9377F5b76c07`](https://sepolia.etherscan.io/address/0x75236711d42D0f7Ba91E03fdCe0C9377F5b76c07)
+  * TUSD: [`0x78b292069da1661b7C12B6E766cB506C220b987a`](https://sepolia.etherscan.io/address/0x78b292069da1661b7C12B6E766cB506C220b987a)
+  * FRAX: [`0x10630d59848547c9F59538E2d8963D63B912C075`](https://sepolia.etherscan.io/address/0x10630d59848547c9F59538E2d8963D63B912C075)
+  * sFRAX: [`0xd85FfECdB4287587BC53c1934D548bF7480F11C4`](https://sepolia.etherscan.io/address/0xd85FfECdB4287587BC53c1934D548bF7480F11C4)
+  * sfrxETH: [`0x14AECeEc177085fd09EA07348B4E1F7Fcc030fA1`](https://sepolia.etherscan.io/address/0x14AECeEc177085fd09EA07348B4E1F7Fcc030fA1)
+  * EIGEN: [`0xf140594470Bff436aE82F2116ab8a438671C6e83`](https://sepolia.etherscan.io/address/0xf140594470Bff436aE82F2116ab8a438671C6e83)
+  * eBTC: [`0xd48392CCf3fe028023D0783E570DFc71996859d7`](https://sepolia.etherscan.io/address/0xd48392CCf3fe028023D0783E570DFc71996859d7)
+  * LBTC: [`0x37798CaB3Adde2F4064afBc1C7F9bbBc6A826375`](https://sepolia.etherscan.io/address/0x37798CaB3Adde2F4064afBc1C7F9bbBc6A826375)
+  * USDS: [`0xfB287f9A45E54df6AADad95C6F37b1471e744762`](https://sepolia.etherscan.io/address/0xfB287f9A45E54df6AADad95C6F37b1471e744762)
+  * sUSDS: [`0xE9E34fd81982438E96Bd945f5810F910e35F0165`](https://sepolia.etherscan.io/address/0xE9E34fd81982438E96Bd945f5810F910e35F0165)
+  * BAL: [`0xa18a6F0F51ddA0BAE3f2368bEE4b1542f6BE66C0`](https://sepolia.etherscan.io/address/0xa18a6F0F51ddA0BAE3f2368bEE4b1542f6BE66C0)
+  * yvUSDC-1: [`0x9fE6052B9534F134171F567dAC9c9B22556c1DDb`](https://sepolia.etherscan.io/address/0x9fE6052B9534F134171F567dAC9c9B22556c1DDb)
+  * yvUSDT-1: [`0x5cBA66C5415E56CC0Ace55148ffC63f61327478B`](https://sepolia.etherscan.io/address/0x5cBA66C5415E56CC0Ace55148ffC63f61327478B)
+  * yvUSDS-1: [`0xC6A0e98B8D9E9F1160E9cE1f2E0172F41FB06BC2`](https://sepolia.etherscan.io/address/0xC6A0e98B8D9E9F1160E9cE1f2E0172F41FB06BC2)
+  * yvWETH-1: [`0x99AD7ecf9b1C5aC2A11BB00D7D8a7C54fCd41517`](https://sepolia.etherscan.io/address/0x99AD7ecf9b1C5aC2A11BB00D7D8a7C54fCd41517)
+  * weETHs: [`0xE233527306c2fa1E159e251a2E5893334505A5E0`](https://sepolia.etherscan.io/address/0xE233527306c2fa1E159e251a2E5893334505A5E0)
+  * sUSDe: [`0xA3A3e5ecEA56940a4Ae32d0927bfd8821DdA848A`](https://sepolia.etherscan.io/address/0xA3A3e5ecEA56940a4Ae32d0927bfd8821DdA848A)
+  * USDe: [`0x8bAe3E12870a002A0D4b6Eb0F0CBf91b29d9806F`](https://sepolia.etherscan.io/address/0x8bAe3E12870a002A0D4b6Eb0F0CBf91b29d9806F)
+  * tBTC: [`0x5B377e8d43D7D11978A83D7F055Dce30daf385AF`](https://sepolia.etherscan.io/address/0x5B377e8d43D7D11978A83D7F055Dce30daf385AF)
 * Markets:
   * vBAL\_Core: [`0xD4B82B7B7CdedB029e0E58AC1B6a04F6616BEd40`](https://sepolia.etherscan.io/address/0xD4B82B7B7CdedB029e0E58AC1B6a04F6616BEd40)
   * vCRV\_Core: [`0x121E3be152F283319310D807ed847E8b98319C1e`](https://sepolia.etherscan.io/address/0x121E3be152F283319310D807ed847E8b98319C1e)
@@ -764,10 +873,14 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
   * vyvUSDT-1\_Core: [`0x9Ec91759d4EBaDE3109cCAD1B7AE199a02312c10`](https://sepolia.etherscan.io/address/0x9Ec91759d4EBaDE3109cCAD1B7AE199a02312c10)
   * vyvUSDS-1\_Core: [`0x5e2fB6a1e1570eB61360E87Da44979cb932090B0`](https://sepolia.etherscan.io/address/0x5e2fB6a1e1570eB61360E87Da44979cb932090B0)
   * vyvWETH-1\_Core: [`0x271D914014Ac2CD8EB89a4e106Ac15a4e948eEE2`](https://sepolia.etherscan.io/address/0x271D914014Ac2CD8EB89a4e106Ac15a4e948eEE2)
+  * vsfrxETH\_LiquidStakedETH: [`0x7C4890D673985CE22A4D38761473f190e434c956`](https://sepolia.etherscan.io/address/0x7C4890D673985CE22A4D38761473f190e434c956)
 
 ### Curve Pool
 
 * Comptroller: [`0xD298182D3ACb43e98e32757FF09C91F203e9E67E`](https://sepolia.etherscan.io/address/0xD298182D3ACb43e98e32757FF09C91F203e9E67E)
+* Underlying tokens:
+  * crvUSD: [`0x36421d873abCa3E2bE6BB3c819C0CF26374F63b6`](https://sepolia.etherscan.io/address/0x36421d873abCa3E2bE6BB3c819C0CF26374F63b6)
+  * CRV: [`0x2c78EF7eab67A6e0C9cAa6f2821929351bdDF3d3`](https://sepolia.etherscan.io/address/0x2c78EF7eab67A6e0C9cAa6f2821929351bdDF3d3)
 * Markets:
   * vCRV\_Curve: [`0x9Db62c5BBc6fb79416545FcCBDB2204099217b78`](https://sepolia.etherscan.io/address/0x9Db62c5BBc6fb79416545FcCBDB2204099217b78)
   * vcrvUSD\_Curve: [`0xc7be132027e191636172798B933202E0f9CAD548`](https://sepolia.etherscan.io/address/0xc7be132027e191636172798B933202E0f9CAD548)
@@ -775,6 +888,11 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ### Ethena Pool
 
 * Comptroller: [`0x05Cdc6c3dceA796971Db0d9edDbC7C56f2176D1c`](https://sepolia.etherscan.io/address/0x05Cdc6c3dceA796971Db0d9edDbC7C56f2176D1c)
+* Underlying tokens:
+  * PT-USDe-27MAR2025: [`0x74671106a04496199994787B6BcB064d08afbCCf`](https://sepolia.etherscan.io/address/0x74671106a04496199994787B6BcB064d08afbCCf)
+  * PT-sUSDE-27MAR2025: [`0x3EBa2Aa29eC2498c2124523634324d4ce89c8579`](https://sepolia.etherscan.io/address/0x3EBa2Aa29eC2498c2124523634324d4ce89c8579)
+  * sUSDe: [`0xA3A3e5ecEA56940a4Ae32d0927bfd8821DdA848A`](https://sepolia.etherscan.io/address/0xA3A3e5ecEA56940a4Ae32d0927bfd8821DdA848A)
+  * USDC: [`0x772d68929655ce7234C8C94256526ddA66Ef641E`](https://sepolia.etherscan.io/address/0x772d68929655ce7234C8C94256526ddA66Ef641E)
 * Markets:
   * vPT-sUSDE-27MAR2025\_Ethena: [`0x6c87587b1813eAf5571318E2139048b04eAaFf97`](https://sepolia.etherscan.io/address/0x6c87587b1813eAf5571318E2139048b04eAaFf97)
   * vPT-USDe-27MAR2025\_Ethena: [`0xf2C00a9C3314f7997721253c49276c8531a30803`](https://sepolia.etherscan.io/address/0xf2C00a9C3314f7997721253c49276c8531a30803)
@@ -785,6 +903,16 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 
 * Comptroller: [`0xd79CeB8EF8188E44b7Eb899094e8A3A4d7A1e236`](https://sepolia.etherscan.io/address/0xd79CeB8EF8188E44b7Eb899094e8A3A4d7A1e236)
 * NativeTokenGateway: [`0x1FD30e761C3296fE36D9067b1e398FD97B4C0407`](https://sepolia.etherscan.io/address/0x1FD30e761C3296fE36D9067b1e398FD97B4C0407)
+* Underlying tokens:
+  * wstETH: [`0x9b87Ea90FDb55e1A0f17FBEdDcF7EB0ac4d50493`](https://sepolia.etherscan.io/address/0x9b87Ea90FDb55e1A0f17FBEdDcF7EB0ac4d50493)
+  * WETH: [`0x7b79995e5f793A07Bc00c21412e50Ecae098E7f9`](https://sepolia.etherscan.io/address/0x7b79995e5f793A07Bc00c21412e50Ecae098E7f9)
+  * weETH: [`0x3b8b6E96e57f0d1cD366AaCf4CcC68413aF308D0`](https://sepolia.etherscan.io/address/0x3b8b6E96e57f0d1cD366AaCf4CcC68413aF308D0)
+  * PT-weETH-26DEC2024: [`0x56107201d3e4b7Db92dEa0Edb9e0454346AEb8B5`](https://sepolia.etherscan.io/address/0x56107201d3e4b7Db92dEa0Edb9e0454346AEb8B5)
+  * rsETH: [`0xfA0614E5C803E15070d31f7C38d2d430EBe68E47`](https://sepolia.etherscan.io/address/0xfA0614E5C803E15070d31f7C38d2d430EBe68E47)
+  * sfrxETH: [`0x14AECeEc177085fd09EA07348B4E1F7Fcc030fA1`](https://sepolia.etherscan.io/address/0x14AECeEc177085fd09EA07348B4E1F7Fcc030fA1)
+  * ezETH: [`0xB8eb706b85Ae7355c9FE4371a499F50f3484809c`](https://sepolia.etherscan.io/address/0xB8eb706b85Ae7355c9FE4371a499F50f3484809c)
+  * weETHs: [`0xE233527306c2fa1E159e251a2E5893334505A5E0`](https://sepolia.etherscan.io/address/0xE233527306c2fa1E159e251a2E5893334505A5E0)
+  * pufETH: [`0x6D9f78b57AEeB0543a3c3B32Cc038bFB14a4bA68`](https://sepolia.etherscan.io/address/0x6D9f78b57AEeB0543a3c3B32Cc038bFB14a4bA68)
 * Markets:
   * vezETH\_LiquidStakedETH: [`0xF4C1B7528f8B266D8ADf1a85c91d93114FeDbA2A`](https://sepolia.etherscan.io/address/0xF4C1B7528f8B266D8ADf1a85c91d93114FeDbA2A)
   * vpufETH\_LiquidStakedETH: [`0x1E4d64B7c6f1F71969E5137B5Ee8cBa9Ab9c9356`](https://sepolia.etherscan.io/address/0x1E4d64B7c6f1F71969E5137B5Ee8cBa9Ab9c9356)
@@ -794,10 +922,15 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
   * vweETHs\_LiquidStakedETH: [`0xB3A201887396F57bad3fF50DFd02022fE1Fd1774`](https://sepolia.etherscan.io/address/0xB3A201887396F57bad3fF50DFd02022fE1Fd1774)
   * vWETH\_LiquidStakedETH: [`0x9f6213dFa9069a5426Fe8fAE73857712E1259Ed4`](https://sepolia.etherscan.io/address/0x9f6213dFa9069a5426Fe8fAE73857712E1259Ed4)
   * vwstETH\_LiquidStakedETH: [`0x0a95088403229331FeF1EB26a11F9d6C8E73f23D`](https://sepolia.etherscan.io/address/0x0a95088403229331FeF1EB26a11F9d6C8E73f23D)
+  * vPT-weETH-26DEC2024\_LiquidStakedETH: [`0x3AF2bE7AbEF0f840b196D99d79F4B803a5dB14a1`](https://sepolia.etherscan.io/address/0x3AF2bE7AbEF0f840b196D99d79F4B803a5dB14a1)
 
 ### Stablecoins Pool
 
 * Comptroller: [`0x18eF8D2bee415b731C25662568dc1035001cEB2c`](https://sepolia.etherscan.io/address/0x18eF8D2bee415b731C25662568dc1035001cEB2c)
+* Underlying tokens:
+  * USDC: [`0x772d68929655ce7234C8C94256526ddA66Ef641E`](https://sepolia.etherscan.io/address/0x772d68929655ce7234C8C94256526ddA66Ef641E)
+  * USDT: [`0x8d412FD0bc5d826615065B931171Eed10F5AF266`](https://sepolia.etherscan.io/address/0x8d412FD0bc5d826615065B931171Eed10F5AF266)
+  * crvUSD: [`0x36421d873abCa3E2bE6BB3c819C0CF26374F63b6`](https://sepolia.etherscan.io/address/0x36421d873abCa3E2bE6BB3c819C0CF26374F63b6)
 * Markets:
   * vcrvUSD\_Stablecoins: [`0x9C5e7a3B4db931F07A6534f9e44100DDDc78c408`](https://sepolia.etherscan.io/address/0x9C5e7a3B4db931F07A6534f9e44100DDDc78c408)
   * vUSDC\_Stablecoins: [`0xD5f83FCbb4a62779D0B37b9E603CD19Ad84884F0`](https://sepolia.etherscan.io/address/0xD5f83FCbb4a62779D0B37b9E603CD19Ad84884F0)
@@ -806,7 +939,7 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 ## opBNB Chain Testnet (Test-only)
 
 * PoolRegistry: [`0x560eA4e1cC42591E9f5F5D83Ad2fd65F30128951`](https://testnet.opbnbscan.com/address/0x560eA4e1cC42591E9f5F5D83Ad2fd65F30128951)
-* PoolLens: [`0x32B3aA8805b4A4b80BA03Bd8f69c2C0e2710803D`](https://testnet.opbnbscan.com/address/0x32B3aA8805b4A4b80BA03Bd8f69c2C0e2710803D)
+* PoolLens: [`0x7f292ed458C8de5d51b3008B9100aCaacC41f7B4`](https://testnet.opbnbscan.com/address/0x7f292ed458C8de5d51b3008B9100aCaacC41f7B4)
 * DefaultProxyAdmin: [`0xB1281ADC816fba7df64B798D7A0BC4bd2a6d42f4`](https://testnet.opbnbscan.com/address/0xB1281ADC816fba7df64B798D7A0BC4bd2a6d42f4)
 * Comptroller Beacon: [`0x2020BDa1F931E07B14C9d346E2f6D5943b4cd56D`](https://testnet.opbnbscan.com/address/0x2020BDa1F931E07B14C9d346E2f6D5943b4cd56D)
 * VToken Beacon: [`0xcc633492097078Ae590C0d11924e82A23f3Ab3E2`](https://testnet.opbnbscan.com/address/0xcc633492097078Ae590C0d11924e82A23f3Ab3E2)
@@ -815,6 +948,11 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 
 * Comptroller: [`0x2FCABb31E57F010D623D8d68e1E18Aed11d5A388`](https://testnet.opbnbscan.com/address/0x2FCABb31E57F010D623D8d68e1E18Aed11d5A388)
 * NativeTokenGateway: [`0x78FB73687209019CC1799B99Af30b6FB0A5b8e14`](https://testnet.opbnbscan.com/address/0x78FB73687209019CC1799B99Af30b6FB0A5b8e14)
+* Underlying tokens:
+  * BTCB: [`0x7Af23F9eA698E9b953D2BD70671173AaD0347f19`](https://testnet.opbnbscan.com/address/0x7Af23F9eA698E9b953D2BD70671173AaD0347f19)
+  * ETH: [`0x94680e003861D43C6c0cf18333972312B6956FF1`](https://testnet.opbnbscan.com/address/0x94680e003861D43C6c0cf18333972312B6956FF1)
+  * USDT: [`0x8ac9B3801D0a8f5055428ae0bF301CA1Da976855`](https://testnet.opbnbscan.com/address/0x8ac9B3801D0a8f5055428ae0bF301CA1Da976855)
+  * WBNB: [`0x4200000000000000000000000000000000000006`](https://testnet.opbnbscan.com/address/0x4200000000000000000000000000000000000006)
 * Markets:
   * vBTCB\_Core: [`0x86F82bca79774fc04859966917D2291A68b870A9`](https://testnet.opbnbscan.com/address/0x86F82bca79774fc04859966917D2291A68b870A9)
   * vETH\_Core: [`0x034Cc5097379B13d3Ed5F6c85c8FAf20F48aE480`](https://testnet.opbnbscan.com/address/0x034Cc5097379B13d3Ed5F6c85c8FAf20F48aE480)
@@ -833,6 +971,14 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 
 * Comptroller: [`0x006D44b6f5927b3eD83bD0c1C36Fb1A3BaCaC208`](https://sepolia.arbiscan.io/address/0x006D44b6f5927b3eD83bD0c1C36Fb1A3BaCaC208)
 * NativeTokenGateway: [`0x196b19C2037863409C65CbF63592ae2a3CD2Dc2C`](https://sepolia.arbiscan.io/address/0x196b19C2037863409C65CbF63592ae2a3CD2Dc2C)
+* Underlying tokens:
+  * WBTC: [`0xFb8d93FD3Cf18386a5564bb5619cD1FdB130dF7D`](https://sepolia.arbiscan.io/address/0xFb8d93FD3Cf18386a5564bb5619cD1FdB130dF7D)
+  * WETH: [`0x980B62Da83eFf3D4576C647993b0c1D7faf17c73`](https://sepolia.arbiscan.io/address/0x980B62Da83eFf3D4576C647993b0c1D7faf17c73)
+  * USDC: [`0x86f096B1D970990091319835faF3Ee011708eAe8`](https://sepolia.arbiscan.io/address/0x86f096B1D970990091319835faF3Ee011708eAe8)
+  * USDT: [`0xf3118a17863996B9F2A073c9A66Faaa664355cf8`](https://sepolia.arbiscan.io/address/0xf3118a17863996B9F2A073c9A66Faaa664355cf8)
+  * ARB: [`0x4371bb358aB5cC192E481543417D2F67b8781731`](https://sepolia.arbiscan.io/address/0x4371bb358aB5cC192E481543417D2F67b8781731)
+  * gmETH: [`0x0012875a7395a293Adfc9b5cDC2Cfa352C4cDcD3`](https://sepolia.arbiscan.io/address/0x0012875a7395a293Adfc9b5cDC2Cfa352C4cDcD3)
+  * gmBTC: [`0xbd3AAd064295dcA0f45fab4C6A5adFb0D23a19D2`](https://sepolia.arbiscan.io/address/0xbd3AAd064295dcA0f45fab4C6A5adFb0D23a19D2)
 * Markets:
   * vARB\_Core: [`0x292Ec2b45C549Bc2c6B31937dBd511beaAEabea8`](https://sepolia.arbiscan.io/address/0x292Ec2b45C549Bc2c6B31937dBd511beaAEabea8)
   * vgmBTC-USDC\_Core: [`0x6089B1F477e13459C4d1D1f767c974e5A72a541F`](https://sepolia.arbiscan.io/address/0x6089B1F477e13459C4d1D1f767c974e5A72a541F)
@@ -867,6 +1013,16 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 
 * Comptroller: [`0xC527DE08E43aeFD759F7c0e6aE85433923064669`](https://sepolia.explorer.zksync.io/address/0xC527DE08E43aeFD759F7c0e6aE85433923064669)
 * NativeTokenGateway: [`0xC2bc5881f2c1ee08a1f0fee65Fbf2BB4C4DD81e9`](https://sepolia.explorer.zksync.io/address/0xC2bc5881f2c1ee08a1f0fee65Fbf2BB4C4DD81e9)
+* Underlying tokens:
+  * WBTC: [`0xeF891B3FA37FfD83Ce8cC7b682E4CADBD8fFc6F0`](https://sepolia.explorer.zksync.io/address/0xeF891B3FA37FfD83Ce8cC7b682E4CADBD8fFc6F0)
+  * WETH: [`0x53F7e72C7ac55b44c7cd73cC13D4EF4b121678e6`](https://sepolia.explorer.zksync.io/address/0x53F7e72C7ac55b44c7cd73cC13D4EF4b121678e6)
+  * USDC.e: [`0xF98780C8a0843829f98e624d83C3FfDDf43BE984`](https://sepolia.explorer.zksync.io/address/0xF98780C8a0843829f98e624d83C3FfDDf43BE984)
+  * USDT: [`0x9Bf62C9C6AaB7AB8e01271f0d7A401306579709B`](https://sepolia.explorer.zksync.io/address/0x9Bf62C9C6AaB7AB8e01271f0d7A401306579709B)
+  * ZK: [`0x8A2E9048F5d658E88D6eD89DdD1F3B5cA0250B9F`](https://sepolia.explorer.zksync.io/address/0x8A2E9048F5d658E88D6eD89DdD1F3B5cA0250B9F)
+  * USDC: [`0x512F8b4a3c466a30e8c9BAC9c64638dd710968c2`](https://sepolia.explorer.zksync.io/address/0x512F8b4a3c466a30e8c9BAC9c64638dd710968c2)
+  * wUSDM: [`0x0b3C8fB109f144f6296bF4Ac52F191181bEa003a`](https://sepolia.explorer.zksync.io/address/0x0b3C8fB109f144f6296bF4Ac52F191181bEa003a)
+  * wstETH: [`0x8507bb4F4f0915D05432011E384850B65a7FCcD1`](https://sepolia.explorer.zksync.io/address/0x8507bb4F4f0915D05432011E384850B65a7FCcD1)
+  * zkETH: [`0x13231E8B60BE0900fB3a3E9dc52C2b39FA4794df`](https://sepolia.explorer.zksync.io/address/0x13231E8B60BE0900fB3a3E9dc52C2b39FA4794df)
 * Markets:
   * vUSDC\_Core: [`0xA266EfCC7D1a8F1AAd093446E3C0115467ea8b9C`](https://sepolia.explorer.zksync.io/address/0xA266EfCC7D1a8F1AAd093446E3C0115467ea8b9C)
   * vUSDC\_E\_Core: [`0x58b0b248BB11DCAA9336bBf8a81914201fD49461`](https://sepolia.explorer.zksync.io/address/0x58b0b248BB11DCAA9336bBf8a81914201fD49461)
@@ -890,6 +1046,12 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
 
 * Comptroller: [`0x59d10988974223B042767aaBFb6D926863069535`](https://sepolia-optimism.etherscan.io/address/0x59d10988974223B042767aaBFb6D926863069535)
 * NativeTokenGateway: [`0x521f59b2670bcc70961FB2edD4F62c3f3B1E7f6b`](https://sepolia-optimism.etherscan.io/address/0x521f59b2670bcc70961FB2edD4F62c3f3B1E7f6b)
+* Underlying tokens:
+  * WBTC: [`0x9f5039a86AF12AB10Ff16659eA0885bb4C04d013`](https://sepolia-optimism.etherscan.io/address/0x9f5039a86AF12AB10Ff16659eA0885bb4C04d013)
+  * WETH: [`0x4200000000000000000000000000000000000006`](https://sepolia-optimism.etherscan.io/address/0x4200000000000000000000000000000000000006)
+  * USDC: [`0x71B49d40B10Aa76cc44954e821eB6eA038Cf196F`](https://sepolia-optimism.etherscan.io/address/0x71B49d40B10Aa76cc44954e821eB6eA038Cf196F)
+  * USDT: [`0x9AD0542c71c09B764cf58d38918892F3Ae7ecc63`](https://sepolia-optimism.etherscan.io/address/0x9AD0542c71c09B764cf58d38918892F3Ae7ecc63)
+  * OP: [`0xEC5f6eB84677F562FC568B89121C5E5C19639776`](https://sepolia-optimism.etherscan.io/address/0xEC5f6eB84677F562FC568B89121C5E5C19639776)
 * Markets:
   * vOP\_Core: [`0x49cceCdd0b399C1b13260452893A3A835bDad5DC`](https://sepolia-optimism.etherscan.io/address/0x49cceCdd0b399C1b13260452893A3A835bDad5DC)
   * vUSDC\_Core: [`0x2419606690B08060ebFd7581e0a6Ae45f1915ee9`](https://sepolia-optimism.etherscan.io/address/0x2419606690B08060ebFd7581e0a6Ae45f1915ee9)
@@ -914,6 +1076,7 @@ Stable implementation baselines are available in [`venus-protocol` v10.4.0](http
   * USDC: [`0xFa264c13d657180e65245a9C3ac8d08b9F5Fc54D`](https://sepolia.basescan.org/address/0xFa264c13d657180e65245a9C3ac8d08b9F5Fc54D)
   * WETH: [`0x4200000000000000000000000000000000000006`](https://sepolia.basescan.org/address/0x4200000000000000000000000000000000000006)
   * wsuperOETHb: [`0x02B1136d9E223333E0083aeAB76bC441f230a033`](https://sepolia.basescan.org/address/0x02B1136d9E223333E0083aeAB76bC441f230a033)
+  * wstETH: [`0xAd69AA3811fE0EE7dBd4e25C4bae40e6422c76C8`](https://sepolia.basescan.org/address/0xAd69AA3811fE0EE7dBd4e25C4bae40e6422c76C8)
 * Markets:
   * vcbBTC\_Core: [`0x776f14D624aBdAfa912d6Cd0864976DdaF5Ca4a7`](https://sepolia.basescan.org/address/0x776f14D624aBdAfa912d6Cd0864976DdaF5Ca4a7)
   * vUSDC\_Core: [`0xA31D67c056Aadc2501535f2776bF1157904f810e`](https://sepolia.basescan.org/address/0xA31D67c056Aadc2501535f2776bF1157904f810e)
