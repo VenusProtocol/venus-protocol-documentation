@@ -5,7 +5,7 @@ title: "EBrake"
 
 EBrake (Emergency Brake) is a Venus periphery contract that acts as an emergency action router for the protocol. It exposes a curated set of Comptroller emergency functions, and from v1.3.0 three Liquidity Hub pause forwarders, behind Access Control Manager (ACM) permissions, allowing the multisig, automated monitoring contracts, and trusted third-party services to rapidly tighten protocol parameters during an incident — without waiting for a governance VIP.
 
-> **Version scope:** This API reference follows [`venus-periphery` v1.4.0](https://github.com/VenusProtocol/venus-periphery/tree/v1.4.0/contracts/EmergencyBrake), including the Spoke-market routing deployed on BNB Chain by [VIP-680](https://app.venus.io/#/governance/proposal/680?chainId=56). EBrake is deployed behind upgradeable proxies. Its effective behavior depends on the current implementation, immutable Core Comptroller/chain flag, ACM grants, and the Comptroller version on each network; verify those values from the [deployment registry](/deployed-contracts/periphery) and explorer before incident use.
+> **Version scope:** This API reference follows [`venus-periphery` v1.5.0](https://github.com/VenusProtocol/venus-periphery/tree/v1.5.0/contracts/EmergencyBrake), including the Spoke-market routing deployed on BNB Chain by [VIP-680](https://app.venus.io/#/governance/proposal/680?chainId=56). v1.5.0 differs from v1.4.0 only by `resetCFSnapshot(address,uint96)`, deployed on BNB Chain by [VIP-683](https://app.venus.io/#/governance/proposal/683?chainId=56); the BNB Chain testnet proxy does not have it yet (see [Deployment](#deployment)). EBrake is deployed behind upgradeable proxies. Its effective behavior depends on the current implementation, immutable Core Comptroller/chain flag, ACM grants, and the Comptroller version on each network; verify those values from the [deployment registry](/deployed-contracts/periphery) and explorer before incident use.
 
 ### Overview
 
@@ -358,7 +358,7 @@ Calls `setWhiteListFlashLoanAccount(account, false)` on the Diamond comptroller.
 
 Pause an entire Liquidity Hub.
 
-This function and the two below shipped in v1.3.0. On BNB Chain mainnet they arrived with [VIP-673](https://app.venus.io/#/governance/proposal/673?chainId=56), which upgraded the proxy and granted EBrake the Hub's `pauseHub()`, `pauseYieldGroup(address)` and `pauseResource(address)` for every Hub and YieldGroup. VIP-680 subsequently upgraded the implementation while retaining all three forwarders. The BNB Chain testnet implementation has them too.
+This function and the two below shipped in v1.3.0. On BNB Chain mainnet they arrived with [VIP-673](https://app.venus.io/#/governance/proposal/673?chainId=56), which upgraded the proxy and granted EBrake the Hub's `pauseHub()`, `pauseYieldGroup(address)` and `pauseResource(address)` for every Hub and YieldGroup. VIP-680 and VIP-683 subsequently upgraded the implementation while retaining all three forwarders. The BNB Chain testnet implementation has them too.
 
 ```solidity
 function pauseHub(address hub) external
@@ -808,7 +808,7 @@ EBrake is deployed behind a `TransparentUpgradeableProxy`. The implementation co
 | Contract            | Address                                                                                                                        |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | EBrake (Proxy)      | [`0x35eBaBB99c7Fb7ba0C90bCc26e5d55Cdf89C23Ec`](https://bscscan.com/address/0x35eBaBB99c7Fb7ba0C90bCc26e5d55Cdf89C23Ec)       |
-| EBrake (Implementation) | [`0x918794Bb15BAc47C8Bbba553e7EE8BB1bD4A0959`](https://bscscan.com/address/0x918794Bb15BAc47C8Bbba553e7EE8BB1bD4A0959)   |
+| EBrake (Implementation) | [`0x0e18f3CA31080fBeF44378372Ec8602fA64cBC63`](https://bscscan.com/address/0x0e18f3CA31080fBeF44378372Ec8602fA64cBC63)   |
 | BStockPauseSentinel (Proxy) | [`0x0beAb536E620D094E1DddFe7f01D310F38390082`](https://bscscan.com/address/0x0beAb536E620D094E1DddFe7f01D310F38390082) |
 
 #### BNB Chain Testnet
@@ -818,6 +818,8 @@ EBrake is deployed behind a `TransparentUpgradeableProxy`. The implementation co
 | EBrake (Proxy)      | [`0x957c09e3Ac3d9e689244DC74307c94111FBa8B42`](https://testnet.bscscan.com/address/0x957c09e3Ac3d9e689244DC74307c94111FBa8B42)                   |
 | EBrake (Implementation) | [`0xAC54A4D148690b7FDA22B1D29c4439aCBF668fb2`](https://testnet.bscscan.com/address/0xAC54A4D148690b7FDA22B1D29c4439aCBF668fb2)           |
 
+The testnet proxy still points at the implementation above, which does not have `resetCFSnapshot(address,uint96)`. The v1.5.0 testnet implementation [`0x73ab4fbfA8d04041ADc25Dd0151F8274191eCd24`](https://testnet.bscscan.com/address/0x73ab4fbfA8d04041ADc25Dd0151F8274191eCd24) is deployed but the proxy has not been upgraded to it.
+
 ### Audits
 
-Published EBrake and DeviationSentinel audit reports are indexed in the [`venus-periphery` v1.4.0 release](https://github.com/VenusProtocol/venus-periphery/tree/v1.4.0/audits), including the HashDit reports on the Hub pause forwarders and `HubNavDeviationSentinel`, and on the Spoke EBrake changes and `BStockPauseSentinel`. A report's scope and reviewed commit should be checked against the current proxy implementation.
+Published EBrake and DeviationSentinel audit reports are indexed in the [`venus-periphery` v1.5.0 release](https://github.com/VenusProtocol/venus-periphery/tree/v1.5.0/audits), which carries the same reports as v1.4.0, including the HashDit reports on the Hub pause forwarders and `HubNavDeviationSentinel`, and on the Spoke EBrake changes and `BStockPauseSentinel`. A report's scope and reviewed commit should be checked against the current proxy implementation.
