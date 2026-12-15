@@ -88,7 +88,7 @@ A cancel takes the same rate on the interest of the stable still waiting.
 
 The fee rate is 0 at deployment. Governance can set it up to `maxFeeRateBps` (20% at deployment), and can raise that cap to 100%.
 
-These are SmartDCA's fees only. A yield source can charge its own: a Liquidity Hub can take an exit fee of up to 5% on each redeem, principal included, and Core can take a redeem fee when the asset itself is paid out (not with `toCore`). Both are set outside SmartDCA, by governance.
+These are SmartDCA's fees only. A yield source can charge its own: a Liquidity Hub can take an exit fee of up to 5% on each redeem, principal included, and its [management and performance fees](/whats-new/liquidity-hub#fees) lower the value of the stable waiting in it. Core can take a redeem fee when the asset itself is paid out (not with `toCore`). All of these are set outside SmartDCA, by governance.
 
 XVS rewards earned on SmartDCA's Core positions are claimed to the Treasury (`claimRewards`); they are not passed on to plans.
 
