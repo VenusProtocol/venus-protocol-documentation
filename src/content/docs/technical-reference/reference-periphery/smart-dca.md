@@ -263,6 +263,7 @@ Keepers can call from the round's lock time. Rounds with nothing to buy are sett
 
 ##### Errors
 
+- `UnknownPair` if no pair has this id
 - `NotRoundCaller` if the caller is not a keeper
 - `PairPaused`, or `RoundNotStarted` before the lock time
 - `RoundAlreadyStarted` if the round already started
@@ -299,7 +300,7 @@ A route that sweeps an intermediate token other than the pair's stable or asset 
 
 ##### Errors
 
-- `NotRoundCaller`, `PairPaused`, `RoundNotStarted`, `StartRoundNotCalled`
+- `UnknownPair`, `NotRoundCaller`, `PairPaused`, `RoundNotStarted`, `StartRoundNotCalled`
 - `ZeroAmount` or `ExceedsStableLeft` for `stableIn`, `ZeroAmount` for `quotedOut`
 - `QuoteBelowOracle` if `minOut` is under the oracle floor
 - `SwapCallNotAllowed` or `RouterNotAllowed` for the multicall
@@ -325,7 +326,7 @@ Reverts while the asset's source refuses the deposit, for example on a Core supp
 
 ##### Errors
 
-`NotRoundCaller`, `PairPaused`, `RoundNotStarted`, `StartRoundNotCalled`, and `StableLeft` while stable is left to swap. A refused deposit reverts with the source's own error. A Core supply cap or mint pause reverts with the Comptroller's message (`market supply cap reached`, `action is paused`). `SourceCallFailed` is for a vToken that returns a non-zero error code, and a Hub reverts with its own error.
+`UnknownPair`, `NotRoundCaller`, `PairPaused`, `RoundNotStarted`, `StartRoundNotCalled`, and `StableLeft` while stable is left to swap. A refused deposit reverts with the source's own error. A Core supply cap or mint pause reverts with the Comptroller's message (`market supply cap reached`, `action is paused`). `SourceCallFailed` is for a vToken that returns a non-zero error code, and a Hub reverts with its own error.
 
 ##### Events
 
@@ -368,6 +369,10 @@ Settles the pair's rounds with nothing to buy, and emits `RoundLocked` once the 
 ```solidity
 function syncPair(uint32 pairId) external
 ```
+
+##### Errors
+
+`UnknownPair` if no pair has this id.
 
 ---
 
