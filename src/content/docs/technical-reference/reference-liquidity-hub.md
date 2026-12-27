@@ -134,7 +134,7 @@ A Spoke Source's capacity for a new deposit is bounded by the room left under it
 | Governance | `0x939bD8d64c0A9583A7Dcea9933f7b21697ab6396` — the [Normal Timelock](/deployed-contracts/governance) |
 | Operator | `0x83f426233B358A36953F6951161E76FB7c866a7A` — the routine keeper multisig |
 | Guardian | `0x1C2CAc6ec528c20800B2fe734820D87b581eAA6B` — no-delay containment multisig |
-| Keeper | `0x194b1F6c57d023Fa59497ee5A7976dB47f183929` — Centrifuge Sources only: `claimDeposit`, `claimRedeem`, `claimCancelDeposit`, `claimCancelRedeem` |
+| Keeper | `0x3c2ba3c9efa3F27A168965A19Ae902231B6bFad2` — Centrifuge Sources only: `claimDeposit`, `claimRedeem`, `claimCancelDeposit`, `claimCancelRedeem`. Rotated from `0x194b1F6c57d023Fa59497ee5A7976dB47f183929` by [VIP-686](https://app.venus.io/#/governance/proposal/686?chainId=56), which revoked the old key |
 
 #### BSC testnet (chain ID 97)
 
