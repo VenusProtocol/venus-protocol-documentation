@@ -84,5 +84,4 @@ The framework starts with supply caps, borrow caps, collateral factors, and inte
 ## Learn More
 
 * [Risk Stewards technical article](/technical-reference/reference-technical-articles/risk-stewards)
-* [Proposed Risk Stewards Framework for More Efficient Risk Management](https://community.venus.io/t/proposed-risk-stewards-framework-for-more-efficient-risk-management/5606)
 * [VIP-592: Risk Stewards Framework Implementation](https://app.venus.io/#/governance/proposal/592?chainId=56)

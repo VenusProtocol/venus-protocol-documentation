@@ -10,11 +10,10 @@ At BNB Chain block `118,362,254`, every proposal route required at least 1,000,0
 
 ## Before submitting
 
-1. Publish the motivation and specification on the [Venus Community Forum](https://community.venus.io/).
-2. Define every target, value, function signature, argument, and destination network.
-3. Add the proposal to the [VenusProtocol/vips repository](https://github.com/VenusProtocol/vips) so the payload and simulations can be reviewed.
-4. Run the relevant fork simulations and review their state-change assertions.
-5. Confirm that the selected timelock has permission to execute every action.
+1. Define every target, value, function signature, argument, and destination network.
+2. Add the proposal to the [VenusProtocol/vips repository](https://github.com/VenusProtocol/vips) so the payload and simulations can be reviewed.
+3. Run the relevant fork simulations and review their state-change assertions.
+4. Confirm that the selected timelock has permission to execute every action.
 
 The Critical route still exists in the Governor, but [VIP-645](https://venus.io/governance/proposal/645?chainId=56) removed all of its privileged permissions. Do not select it for privileged actions unless governance grants the required permissions again.
 

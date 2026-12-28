@@ -83,14 +83,6 @@
       {
         "label": "Tokenomics",
         "link": "/governance/tokenomics"
-      },
-      {
-        "label": "Community Forum",
-        "link": "https://community.venus.io/top?period=quarterly",
-        "attrs": {
-          "target": "_blank",
-          "rel": "noopener noreferrer"
-        }
       }
     ]
   },

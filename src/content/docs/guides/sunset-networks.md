@@ -178,5 +178,3 @@ Do not keep resubmitting. Open your network's Comptroller under **Read as Proxy*
 * `getAccountLiquidity(<your address>)` returns no shortfall. If it does, repay before trying to withdraw again.
 
 Also confirm that you hold enough of the underlying token and that your allowance covers the repayment.
-
-If it still fails, ask for help on the [Venus community forum](https://community.venus.io/) with the network, your wallet address, the contract address and the transaction hash or revert data. Never share your seed phrase or private key.
