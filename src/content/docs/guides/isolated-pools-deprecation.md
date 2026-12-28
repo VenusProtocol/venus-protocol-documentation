@@ -14,7 +14,7 @@ Production isolated pools were deployed on **BNB Chain**, **Ethereum**, and **Ar
   * BNB Chain — [BscScan](https://bscscan.com) or [BscScan Testnet](https://testnet.bscscan.com)
   * Ethereum — [Etherscan](https://etherscan.io) or [Etherscan Sepolia](https://sepolia.etherscan.io)
   * Arbitrum — [Arbiscan](https://arbiscan.io) or [Arbiscan Sepolia](https://sepolia.arbiscan.io)
-* vTokens are beacon proxies, and RewardsDistributor contracts are transparent proxies. On an explorer, open **Contract** and use **Read as Proxy** or **Write as Proxy** when those tabs are available. If the explorer has not recognized the proxy, do not guess an implementation address or construct a transaction manually; stop and ask for verification through the official community forum.
+* vTokens are beacon proxies, and RewardsDistributor contracts are transparent proxies. On an explorer, open **Contract** and use **Read as Proxy** or **Write as Proxy** when those tabs are available. If the explorer has not recognized the proxy, do not guess an implementation address or construct a transaction manually.
 * Confirm the explorer domain, network, and full contract address before connecting your wallet. Token names and symbols can be imitated. Venus contributors and support representatives will never ask for your seed phrase or private key.
 * Keep enough of the network's native token for gas. The direct vToken flow operates on ERC-20 underlying tokens. For WBNB or WETH markets, repayment requires the wrapped token and redemption returns the wrapped token; BNB or ETH held for gas is not the same asset.
 * Contract inputs use integer base units, not human-readable decimal amounts.
@@ -42,7 +42,7 @@ Before using the write functions below, open the market's Comptroller proxy and 
 * `actionPaused(<vToken address>, 3)` checks **REPAY** and must return `false` before repayment.
 * `actionPaused(<vToken address>, 1)` checks **REDEEM** and must return `false` before redemption.
 
-If the market is unlisted or the action you need is paused, the direct call below will revert. Stop and ask for help through the [Venus community forum](https://community.venus.io/); include the chain, wallet address, vToken address, and any transaction hash or revert data, but never share private credentials.
+If the market is unlisted or the action you need is paused, the direct call below will revert. Stop and ask for help in the [official Venus Telegram discussion group](https://t.me/venusprotocol); include the chain, wallet address, vToken address, and any transaction hash or revert data. Never reply to direct messages, and never share your seed phrase or private key.
 
 ## Step 2 — Repay your borrows
 
@@ -72,7 +72,7 @@ Repaying all borrows first is the simplest pool-local order because it removes a
 
 For a market your account has entered, redeeming or calling `exitMarket` causes the Comptroller to check the account across all currently listed entered markets in that pool. The Resilient Oracle first applies its configured validation and fallback logic. If it still cannot produce a valid price for any required market, the operation can revert. `exitMarket` performs the same full-balance redeem check and generally cannot bypass that condition.
 
-If a repayment or redemption fails unexpectedly, stop rather than repeatedly spending gas. Ask for help through the [Venus community forum](https://community.venus.io/) and provide the chain, wallet address, vToken address, and transaction hash or revert data.
+If a repayment or redemption fails unexpectedly, stop rather than repeatedly spending gas. Ask for help in the [official Venus Telegram discussion group](https://t.me/venusprotocol) and provide the chain, wallet address, vToken address, and transaction hash or revert data. Never reply to direct messages, and never share your seed phrase or private key.
 
 ## Reward claims
 
@@ -116,7 +116,7 @@ Before claiming, read the distributor's `comptroller()` and `maxLoopsLimit()`, t
 * If every returned market is still listed and the number of markets does not exceed `maxLoopsLimit()`, use **Write as Proxy** and call the one-argument `claimRewardToken(address)` with your address.
 * If any returned market is unlisted, the one-argument overload will revert because it passes the complete historical market array to the claim logic. If the array is longer than `maxLoopsLimit()`, it will also revert. Instead, use `claimRewardToken(address,address[])`: pass your address first, then all verified listed vToken addresses returned by that Comptroller. Do not include an unlisted vToken, and split the list into separate calls no larger than `maxLoopsLimit()` if necessary.
 
-Both overloads update rewards for the markets they process and then attempt to pay the distributor's recorded aggregate accrued amount. The two-argument fallback does not calculate additional pending rewards from omitted or unlisted markets. If rewards from an unlisted market have not already been recorded, the current claim path cannot update them; ask for help through the [Venus community forum](https://community.venus.io/) because a protocol or governance action may be required.
+Both overloads update rewards for the markets they process and then attempt to pay the distributor's recorded aggregate accrued amount. The two-argument fallback does not calculate additional pending rewards from omitted or unlisted markets. If rewards from an unlisted market have not already been recorded, the current claim path cannot update them; a protocol or governance action may be required.
 
 Each call covers only that proxy's reward token and Comptroller. It does not claim other reward tokens, other distributors, other pools, or other networks. No token approval is required.
 

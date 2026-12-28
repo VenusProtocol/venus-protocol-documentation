@@ -30,7 +30,6 @@ Verify the network, market, token, contract address, and transaction details bef
 
 * [Venus app](https://app.venus.io)
 * [Venus website](https://venus.io/)
-* [Governance and community forum](https://community.venus.io/)
 * [Venus Protocol on GitHub](https://github.com/VenusProtocol)
 * [Community-maintained resources](/links/community-resources)
 * [Brand kit](/links/brand-kit)

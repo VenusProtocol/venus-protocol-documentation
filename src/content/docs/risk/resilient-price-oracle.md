@@ -199,4 +199,3 @@ For more detailed information, refer to the following resources:
 #### References
 
 * [Repository](https://github.com/VenusProtocol/oracle)
-* [Community post about Venus V4, introducing Resilient Price Feeds](https://community.venus.io/t/proposing-venus-v4/3188#price-feed-redundancy-6)

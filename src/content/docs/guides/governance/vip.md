@@ -10,7 +10,7 @@ At BNB Chain block `118,362,254`, every proposal route required at least 1,000,0
 
 ## Before submitting
 
-1. Publish the motivation and specification on the [Venus Community Forum](https://community.venus.io/).
+1. Publish the motivation and specification for public discussion on [X](https://x.com/VenusProtocol) or [Telegram](https://t.me/venusprotocol).
 2. Define every target, value, function signature, argument, and destination network.
 3. Add the proposal to the [VenusProtocol/vips repository](https://github.com/VenusProtocol/vips) so the payload and simulations can be reviewed.
 4. Run the relevant fork simulations and review their state-change assertions.
