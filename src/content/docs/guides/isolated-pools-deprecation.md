@@ -42,7 +42,7 @@ Before using the write functions below, open the market's Comptroller proxy and 
 * `actionPaused(<vToken address>, 3)` checks **REPAY** and must return `false` before repayment.
 * `actionPaused(<vToken address>, 1)` checks **REDEEM** and must return `false` before redemption.
 
-If the market is unlisted or the action you need is paused, the direct call below will revert.
+If the market is unlisted or the action you need is paused, the direct call below will revert. Stop and ask for help in the [official Venus Telegram discussion group](https://t.me/venusprotocol); include the chain, wallet address, vToken address, and any transaction hash or revert data. Never reply to direct messages, and never share your seed phrase or private key.
 
 ## Step 2 — Repay your borrows
 
@@ -72,7 +72,7 @@ Repaying all borrows first is the simplest pool-local order because it removes a
 
 For a market your account has entered, redeeming or calling `exitMarket` causes the Comptroller to check the account across all currently listed entered markets in that pool. The Resilient Oracle first applies its configured validation and fallback logic. If it still cannot produce a valid price for any required market, the operation can revert. `exitMarket` performs the same full-balance redeem check and generally cannot bypass that condition.
 
-If a repayment or redemption fails unexpectedly, stop rather than repeatedly spending gas.
+If a repayment or redemption fails unexpectedly, stop rather than repeatedly spending gas. Ask for help in the [official Venus Telegram discussion group](https://t.me/venusprotocol) and provide the chain, wallet address, vToken address, and transaction hash or revert data. Never reply to direct messages, and never share your seed phrase or private key.
 
 ## Reward claims
 

@@ -11,6 +11,7 @@ Community bots and third-party dashboards are not sources of truth for balances,
 ## Official community channels
 
 * [Venus website](https://venus.io/) — use the community links in the website footer to verify official handles
+* [Venus on X](https://x.com/VenusProtocol)
 * [Venus discussion group](https://t.me/venusprotocol)
 * [Venus Medium](https://medium.com/@venuslabs)
 * [Venus announcement channel](https://t.me/VenusNewsBroadcast) — also identified from the official Telegram discussion group profile
