@@ -178,3 +178,5 @@ Do not keep resubmitting. Open your network's Comptroller under **Read as Proxy*
 * `getAccountLiquidity(<your address>)` returns no shortfall. If it does, repay before trying to withdraw again.
 
 Also confirm that you hold enough of the underlying token and that your allowance covers the repayment.
+
+Never share your seed phrase or private key.
