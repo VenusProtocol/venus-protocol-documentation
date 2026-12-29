@@ -3,10 +3,6 @@ title: "Smart DCA"
 description: "Buy an asset with a stable in monthly instalments while the stable still waiting earns yield."
 ---
 
-:::note
-Smart DCA is not live yet. This page follows the contracts in [venus-periphery#114](https://github.com/VenusProtocol/venus-periphery/pull/114), which is still in review. The launch proposal sets the pairs, the fee rate and the other parameters; this page and [Deployed Contracts](/deployed-contracts/periphery) will be updated with them.
-:::
-
 ### Overview
 
 **Smart DCA** buys an asset with a **stable** (a stablecoin such as USDT) in monthly instalments: dollar-cost averaging. A user deposits once and picks how many monthly buys to make. SmartDCA then runs the plan on its own:
@@ -15,7 +11,19 @@ Smart DCA is not live yet. This page follows the contracts in [venus-periphery#1
 - Once a month a **keeper** (a bot run by Venus) buys for every plan on the pair together, in one pooled round.
 - The asset bought is supplied to its yield source, where it keeps earning until the user takes it out.
 
-Each stable and asset combination is a **pair**, listed by governance with its own two yield sources: where the stable waits and where the bought asset is held. The contracts are written for USDT, USDC and U as stables and BTCB, ETH and WBNB as assets. Each side of a pair can use a Liquidity Hub or a Core Pool market; the launch proposal picks them.
+Each stable and asset combination is a **pair**, listed by governance with its own two yield sources: where the stable waits and where the bought asset is held. Each side of a pair can use a Liquidity Hub or a Core Pool market.
+
+### Pairs at launch
+
+Smart DCA went live on BNB Chain with [VIP-687](https://app.venus.io/#/governance/proposal/687?chainId=56), which listed nine pairs: USDT, USDC and U, each buying BTCB, ETH or WBNB. Every stable waits in its Liquidity Hub, and every asset bought is held in its Core Pool market.
+
+| Stable | Waits in | Assets bought | Held in |
+| ------ | -------- | ------------- | ------- |
+| USDT   | vhUSDT   | BTCB, ETH, WBNB | vBTC, vETH, vWBNB |
+| USDC   | vhUSDC   | BTCB, ETH, WBNB | vBTC, vETH, vWBNB |
+| U      | vhU      | BTCB, ETH, WBNB | vBTC, vETH, vWBNB |
+
+Each buy must be at least 10 tokens of the stable, so the smallest plan is 20 tokens over two buys. The fee rate is 0. Contract addresses are in [Deployed Contracts](/deployed-contracts/periphery).
 
 ### Why Smart DCA
 
@@ -29,7 +37,7 @@ Smart DCA removes all three:
 
 ### How a plan works
 
-1. **Deposit.** The user deposits the stable and picks the number of monthly buys (`createPlan`). The deposit is split into equal buys, 2 to 60 at deployment (`minBuys`, `maxBuys`, at most 120). Each buy must be at least the stable's `minAmountPerBuy`, set by governance.
+1. **Deposit.** The user deposits the stable and picks the number of monthly buys (`createPlan`). The deposit is split into equal buys, 2 to 60 (`minBuys`, `maxBuys`, at most 120). Each buy must be at least the stable's `minAmountPerBuy`, set by governance: 10 tokens for USDT, USDC and U.
 2. **Waiting.** The deposit goes into the pair's stable source and keeps earning interest there. Every buy takes an equal share of it, so later buys are slightly bigger than the first.
 3. **First buy.** A plan created before the pair's next lock time (the 15th of each month, see [Rounds](#rounds)) joins that round; from the lock time on it joins the round after.
 4. **Each round.** The plan's share of the round's stable is sold for the asset, and the asset bought is credited to the plan once the round settles.
@@ -76,9 +84,9 @@ The keeper picks the size of each swap, so a large round can be bought over seve
 
 Each keeper swap has to pass three checks on-chain:
 
-- **Slippage.** The swap must return at least the keeper's quote less `maxSlippageBps`: 0.1% at deployment, at most 1%. The quote is the keeper's own number, so the oracle band below is what bounds it.
-- **Oracle band.** That minimum may be at most `maxOracleDeviationBps` below the [Resilient Oracle](/risk/resilient-price-oracle) value of the stable sold: 1% at deployment. Governance can raise it up to 100%, which turns this check off. Lock times and round sizes are public, so this bounds a pool moved just before the quote, and a compromised keeper key passing a near-zero quote.
-- **Route.** The swap may only call and approve routers on an allowlist, every sweep must send the pair's stable or asset back to SmartDCA, and all of the stable in the swap must be sold.
+- **Slippage.** The swap must return at least the keeper's quote less `maxSlippageBps`: 0.1%, at most 1%. The quote is the keeper's own number, so the oracle band below is what bounds it.
+- **Oracle band.** That minimum may be at most `maxOracleDeviationBps` below the [Resilient Oracle](/risk/resilient-price-oracle) value of the stable sold: 1%. Governance can raise it up to 100%, which turns this check off. Lock times and round sizes are public, so this bounds a pool moved just before the quote, and a compromised keeper key passing a near-zero quote.
+- **Route.** The swap may only call and approve routers on an allowlist (at launch, only the PancakeSwap aggregator), every sweep must send the pair's stable or asset back to SmartDCA, and all of the stable in the swap must be sold.
 
 ### Fees
 
@@ -86,7 +94,7 @@ The fee is a share of the **interest the waiting stable earns** only, never of t
 
 A cancel takes the same rate on the interest of the stable still waiting.
 
-The fee rate is 0 at deployment. Governance can set it up to `maxFeeRateBps` (20% at deployment), and can raise that cap to 100%.
+The fee rate is 0 at launch. Governance can set it up to `maxFeeRateBps` (20%), and can raise that cap to 100%.
 
 These are SmartDCA's fees only. A yield source can charge its own: a Liquidity Hub can take an exit fee of up to 5% on each redeem, principal included, and its [management and performance fees](/whats-new/liquidity-hub#fees) lower the value of the stable waiting in it. Core can take a redeem fee when the asset itself is paid out (not with `toCore`). All of these are set outside SmartDCA, by governance.
 
@@ -94,7 +102,7 @@ XVS rewards earned on SmartDCA's Core positions are claimed to the Treasury (`cl
 
 ### If the keeper stops
 
-From **24 hours** after a round's lock time, `forceBuy` lets an account authorized through the Access Control Manager run the round without the keeper or the swap API. The caller takes stable from the round and pays at least the oracle value of that stable in the asset, less `forceBuyMaxDeviationBps` (0.1% at deployment, at most 1%). No pool swap is made. A round can be filled over several calls, and it settles once no stable is left.
+From **24 hours** after a round's lock time, `forceBuy` lets an account authorized through the Access Control Manager run the round without the keeper or the swap API: the Guardian or the Liquidity Hub Operator multisig. The Normal Timelock does not hold it, because a timelock call is public once queued and a fill at a known price could be front-run. The caller takes stable from the round and pays at least the oracle value of that stable in the asset, less `forceBuyMaxDeviationBps` (0.1%, at most 1%). No pool swap is made. A round can be filled over several calls, and it settles once no stable is left.
 
 ### Pausing
 
@@ -103,6 +111,8 @@ From **24 hours** after a round's lock time, `forceBuy` lets an account authoriz
 | `pause`               | Everything on every pair, including withdraw, cancel, claim and transfer     | Views, admin setters and `claimRewards` |
 | `setPairPaused(pair)` | That pair's rounds (start, swaps, settle), `forceBuy`, new plans and top ups | Withdraw, cancel, claim and transfer    |
 | `setPairEnabled(pair, false)` | New plans and top ups on that pair                    | Running plans keep buying                     |
+
+`pause` and `setPairPaused` can be called by the Normal Timelock, the Guardian and a one-signature Venus pauser multisig, so a pause does not wait for more signers. `unpause` is held only by the Normal Timelock and the Guardian.
 
 While a pair is paused, a plan whose buy is in a locked round still cannot cancel until that round settles. Rounds whose lock time passes during a pause run one after another once the pair is unpaused.
 

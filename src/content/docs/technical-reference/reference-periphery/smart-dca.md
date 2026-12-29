@@ -6,7 +6,7 @@ description: "Pooled monthly dollar-cost averaging from a stable into an asset, 
 
 SmartDCA runs dollar-cost averaging plans from a stable into an asset on BNB Chain. A user deposits once and picks how many monthly buys to make. Until each buy, the deposit earns interest in the pair's stable source; once a month a keeper buys for every plan of a pair at once, and the asset bought is supplied to the pair's asset source, where it keeps earning until the user takes it out. The product overview is in [What's New: Smart DCA](/whats-new/smart-dca).
 
-> **Version scope:** This reference follows [venus-periphery#114](https://github.com/VenusProtocol/venus-periphery/pull/114) at commit [`5673438`](https://github.com/VenusProtocol/venus-periphery/pull/114/commits/5673438b391171064484817e3e3df20308ea00e5), which is not merged or released yet. SmartDCA is not deployed on BNB Chain mainnet. The BNB Chain testnet deployment runs this code; its addresses are in [Deployed Contracts](/deployed-contracts/periphery).
+> **Version scope:** This reference follows the [`venus-periphery` v1.6.1 release](https://github.com/VenusProtocol/venus-periphery/tree/v1.6.1/contracts/SmartDCA) (from [venus-periphery#114](https://github.com/VenusProtocol/venus-periphery/pull/114)), audited by [Sherlock](https://github.com/VenusProtocol/venus-periphery/blob/v1.6.1/audits/SmartDCA_Sherlock_20261224.pdf) and [Certora](https://github.com/VenusProtocol/venus-periphery/blob/v1.6.1/audits/SmartDCA_Certora_20261126.pdf). SmartDCA is live on BNB Chain since [VIP-687](https://app.venus.io/#/governance/proposal/687?chainId=56); its addresses are in [Deployed Contracts](/deployed-contracts/periphery).
 
 ### Overview
 
@@ -68,14 +68,27 @@ A round's dates never move. Rounds run one after another per pair: if a round is
 | Plan owner                  | `topUpPlan`, `withdrawBought`, `cancelPlan`, `claimPlan`, `transferPlan`                                    |
 | Anyone                      | `createPlan` (for any `owner`), `syncPair`, `claimRewards`, views                                          |
 | Keepers (`isKeeper`)        | `startRound`, `swapRoundPart`, `settleRound`, from the round's lock time                                   |
-| Access Control Manager      | `forceBuy`, `addPair` and every setter, `pause`, `unpause`, `sweepToken`                                   |
+| Access Control Manager      | `forceBuy`, `addPair` and every setter, `pause`, `unpause`, `sweepToken` (see [Permissions at launch](#permissions-at-launch)) |
 | Owner (Normal Timelock)     | `setAccessControlManager`, `transferOwnership`; the new owner then calls `acceptOwnership`                 |
 
-The keeper list is a plain allowlist set with `setKeeper`, not an ACM role. The deployment script puts SmartDCA behind a transparent proxy owned by `DefaultProxyAdmin`, initializes it with the Access Control Manager, the Reserve and SwapHelper, and makes the Normal Timelock its pending owner. The launch proposal accepts ownership, grants the ACM permissions, and sets the keepers, routers and pairs.
+The keeper list is a plain allowlist set with `setKeeper`, not an ACM role. The deployment script puts SmartDCA behind a transparent proxy owned by `DefaultProxyAdmin`, initializes it with the Access Control Manager, the Reserve (the Venus Treasury) and SwapHelper, and makes the Normal Timelock its pending owner. [VIP-687](https://app.venus.io/#/governance/proposal/687?chainId=56) accepted ownership, granted the ACM permissions, and set the keeper, the allowed router and the pairs.
+
+#### Permissions at launch
+
+[VIP-687](https://app.venus.io/#/governance/proposal/687?chainId=56) granted the ACM-checked functions as follows:
+
+| Account | Functions |
+| ------- | --------- |
+| Normal Timelock | Every ACM-checked function except `forceBuy` (18): `addPair`, `setYieldSource`, `setPairEnabled`, `setPairPaused`, `setMinAmountPerBuy`, `setBuyBounds`, `setMaxSlippage`, `setMaxOracleDeviation`, `setForceBuyMaxDeviation`, `setFeeRate`, `setKeeper`, `setAllowedRouter`, `sweepToken`, `pause`, `unpause`, `setSwapHelper`, `setMaxFeeRate`, `setReserve` |
+| Guardian ([`0x1C2C…AA6B`](https://bscscan.com/address/0x1C2CAc6ec528c20800B2fe734820D87b581eAA6B)) | The same as the Normal Timelock without `setSwapHelper`, `setMaxFeeRate` and `setReserve`, plus `forceBuy` (16) |
+| Liquidity Hub Operator ([`0x83f4…6a7A`](https://bscscan.com/address/0x83f426233B358A36953F6951161E76FB7c866a7A)) | `forceBuy`, `setFeeRate`, `setMaxSlippage` |
+| 1-signature pauser ([`0xCCa5…2948`](https://bscscan.com/address/0xCCa5a587eBDBe80f23c8610F2e53B03158e62948)) | `pause`, `setPairPaused` |
+
+`forceBuy` is not granted to the Normal Timelock: a timelock call is public once queued, so a fill at a known price could be front-run. The keeper is [`0xe962…5B07`](https://bscscan.com/address/0xe9621B9837A0Ff1333db579d5385Fdde88385B07), and the only allowed router is the PancakeSwap aggregator [`0x2f68…cfF7`](https://bscscan.com/address/0x2f68417A18dA681589F4eA64B9Cc9839209acfF7).
 
 ### Parameters
 
-| Parameter                 | At deployment | Bound                             | Setter                       |
+| Parameter                 | At launch     | Bound                             | Setter                       |
 | ------------------------- | ------------- | --------------------------------- | ---------------------------- |
 | `feeRateBps`              | 0             | Up to `maxFeeRateBps`             | `setFeeRate`                 |
 | `maxFeeRateBps`           | 2,000 (20%)   | Up to 10,000, not below the fee rate | `setMaxFeeRate`           |
@@ -83,11 +96,25 @@ The keeper list is a plain allowlist set with `setKeeper`, not an ACM role. The 
 | `maxOracleDeviationBps`   | 100 (1%)      | Up to 10,000; 10,000 turns the check off | `setMaxOracleDeviation` |
 | `forceBuyMaxDeviationBps` | 10 (0.1%)     | Up to `MAX_SLIPPAGE_BPS` (1%)     | `setForceBuyMaxDeviation`    |
 | `minBuys`, `maxBuys`      | 2, 60         | `minBuys` above 0, `maxBuys` up to `MAX_BUYS` (120) | `setBuyBounds` |
-| `minAmountPerBuy[stable]` | Not set       | Above 0; must be set before the stable's first pair | `setMinAmountPerBuy` |
-| `reserve`                 | `initialize` argument | Non-zero                  | `setReserve`                 |
-| `swapHelper`              | `initialize` argument | Non-zero                  | `setSwapHelper`              |
+| `minAmountPerBuy[stable]` | 10 tokens for USDT, USDC and U | Above 0; must be set before the stable's first pair | `setMinAmountPerBuy` |
+| `reserve`                 | Venus Treasury | Non-zero                         | `setReserve`                 |
+| `swapHelper`              | [SwapHelper](/technical-reference/reference-periphery/swap-helper) | Non-zero | `setSwapHelper`              |
 
-The launch proposal sets the values in force at launch. `FALLBACK_DELAY` is a constant of 24 hours.
+The fee rate, slippage, oracle band, `forceBuy` band and buy bounds at launch are the values `initialize` set; [VIP-687](https://app.venus.io/#/governance/proposal/687?chainId=56) set the fee rate and the oracle band again to the same values, and set `minAmountPerBuy`. `FALLBACK_DELAY` is a constant of 24 hours.
+
+#### Pairs at launch
+
+| Pair id | Stable | Stable source | Asset | Asset source |
+| ------- | ------ | ------------- | ----- | ------------ |
+| 1 | USDT | vhUSDT (Hub) | BTCB | vBTC (Core) |
+| 2 | USDT | vhUSDT (Hub) | ETH | vETH (Core) |
+| 3 | USDT | vhUSDT (Hub) | WBNB | vWBNB (Core) |
+| 4 | USDC | vhUSDC (Hub) | BTCB | vBTC (Core) |
+| 5 | USDC | vhUSDC (Hub) | ETH | vETH (Core) |
+| 6 | USDC | vhUSDC (Hub) | WBNB | vWBNB (Core) |
+| 7 | U | vhU (Hub) | BTCB | vBTC (Core) |
+| 8 | U | vhU (Hub) | ETH | vETH (Core) |
+| 9 | U | vhU (Hub) | WBNB | vWBNB (Core) |
 
 ### Inheritance
 
@@ -446,4 +473,4 @@ For values shown to users, such as a plan's waiting stable, next buy and fee, us
 | `Paused`, `Unpaused`                    | SmartDCA is paused or unpaused for every pair                                                         |
 | `NewAccessControlManager`, `OwnershipTransferStarted`, `OwnershipTransferred` | Inherited: the ACM or the owner changes                 |
 
-Event fields are in [`ISmartDCA.sol`](https://github.com/VenusProtocol/venus-periphery/blob/5673438b391171064484817e3e3df20308ea00e5/contracts/SmartDCA/ISmartDCA.sol).
+Event fields are in [`ISmartDCA.sol`](https://github.com/VenusProtocol/venus-periphery/blob/v1.6.1/contracts/SmartDCA/ISmartDCA.sol).
