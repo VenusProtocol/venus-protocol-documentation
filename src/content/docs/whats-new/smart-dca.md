@@ -72,7 +72,7 @@ Every pair runs one round a month, and all pairs share the same calendar. A roun
 | Phase     | From                       | What happens                                                                                                  |
 | --------- | -------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Open      | The previous round's lock  | New plans join this round. Plans with a buy in the previous round can top up and cancel once it settles       |
-| Locked    | The 15th, 00:00 UTC+8      | Plans in the round can no longer top up or cancel. New plans join the next round                              |
+| Locked    | The 15th, 00:00 UTC+8      | Plans in the round can no longer top up or cancel while it is the pair's next unsettled round. New plans join the next round |
 | Executing | `startRound`               | A keeper redeems the round's stable from its source, sends the fee to the Treasury, and swaps the rest for the asset |
 | Settled   | `settleRound`              | The asset bought is supplied to its source, and every plan in the round is credited                          |
 
@@ -90,7 +90,7 @@ Each keeper swap has to pass three checks on-chain:
 
 ### Fees
 
-The fee is a share of the **interest the waiting stable earns** only, never of the principal. There is no fee on the asset's interest in Core, on withdrawals or on claims. When a round redeems its stable, it takes `feeRateBps` of what it redeemed above the principal of its plans and sends it to the Venus Treasury (SmartDCA's `reserve` address, which only the Normal Timelock can change). The fee is set on the round as a whole: a round that redeemed no more than the principal of its plans pays no fee, even if some of its plans gained. Otherwise each plan's share is reduced by the fee rate times its own interest, which can be negative, so a plan whose stable lost value while others gained gets slightly more than its share.
+The fee is a share of the **interest the waiting stable earns** only, never of the principal. There is no fee on the asset's interest in Core, on withdrawals or on claims. When a round redeems its stable, it takes `feeRateBps` of what it redeemed above the principal of its plans and sends it to the Venus Treasury (SmartDCA's `reserve` address, which only the Normal Timelock can change). The fee is set on the round as a whole: a round that redeemed no more than the principal of its plans pays no fee, even if some of its plans gained. Otherwise each plan's share is reduced by the fee rate times its own interest, which can be negative, so with a fee rate above 0 a plan whose stable lost value while others gained gets slightly more than its share.
 
 A cancel takes the same rate on the interest of the stable still waiting.
 
@@ -114,13 +114,13 @@ From **24 hours** after a round's lock time, `forceBuy` lets an account authoriz
 
 `pause` and `setPairPaused` can be called by the Normal Timelock, the Guardian and a one-signature Venus pauser multisig, so a pause does not wait for more signers. `setPairPaused` also resumes a pair, so the pauser can unpause a single pair; the global `unpause` is held only by the Normal Timelock and the Guardian.
 
-While a pair is paused, a plan whose buy is in a locked round still cannot cancel until that round settles. Rounds whose lock time passes during a pause run one after another once the pair is unpaused.
+While a pair is paused, a plan whose buy is in the pair's next unsettled round, past its lock time, still cannot cancel until that round settles. Rounds whose lock time passes during a pause run one after another once the pair is unpaused.
 
 ### Risks
 
 - **Price.** Spreading buys over time does not protect against a falling asset price. Each buy is made at the market price of its round, within the bounds above.
 - **Yield sources.** The waiting stable and the bought asset carry the risks of their sources: a Liquidity Hub carries the risks of the [yield families](/whats-new/liquidity-hub#the-yield-families-sources) it routes to, and a Core market the risks of that market.
-- **Withdrawals.** Paying the asset itself needs Core to redeem it. When it cannot, the asset can be paid as Core vTokens instead. Cancelling, and each round, also need the stable's source to pay out the waiting stable. There is no such fallback for the stable, so if the source cannot pay, a cancel waits until it can.
+- **Withdrawals.** Paying the asset itself needs Core to redeem it. When it cannot, the asset can be paid as Core vTokens instead, on pairs whose asset side is Core (every pair at launch). Cancelling, and each round, also need the stable's source to pay out the waiting stable. There is no such fallback for the stable, so if the source cannot pay, a cancel waits until it can.
 - **Keeper.** Rounds depend on the keeper and the swap API. If either is down, a round waits until the keeper resumes or `forceBuy` runs it.
 - **Stalled rounds.** A round settles only once the asset's source accepts the asset bought. If it refuses, for example when a Core market reaches its supply cap or minting is paused, the round waits, and plans in it cannot top up or cancel until it settles. The asset side can be moved to another source during a round (`setYieldSource`) to let it settle.
 - **Round size.** `startRound` redeems the whole round's stable from its Liquidity Hub in one call, and each launch Hub caps a single redeem at 10,000,000 tokens (`maxWithdrawalSize`). A round above that reverts at `startRound`, and `forceBuy`, which starts a round the same way, cannot get around it. Such a round waits until the Hub's cap is raised.
