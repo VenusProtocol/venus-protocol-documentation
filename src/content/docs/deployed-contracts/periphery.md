@@ -22,6 +22,9 @@ BNB Trade contracts are money-moving. `PositionAccount` below is the implementat
 - EBrake: [`0x35eBaBB99c7Fb7ba0C90bCc26e5d55Cdf89C23Ec`](https://bscscan.com/address/0x35eBaBB99c7Fb7ba0C90bCc26e5d55Cdf89C23Ec)
 - BStockPauseSentinel (proxy): [`0x0beAb536E620D094E1DddFe7f01D310F38390082`](https://bscscan.com/address/0x0beAb536E620D094E1DddFe7f01D310F38390082) (configured by [VIP-680](https://app.venus.io/#/governance/proposal/680?chainId=56))
 - CollateralGateway: [`0xd0F7B94BF06675D13e8bA9a2546835a1c32a80b8`](https://bscscan.com/address/0xd0F7B94BF06675D13e8bA9a2546835a1c32a80b8) (no proxy; source in venus-periphery [v1.3.0](https://github.com/VenusProtocol/venus-periphery/tree/v1.3.0/contracts/CollateralGateway) and on `main`)
+- SmartDCA (proxy): [`0x70693408E501ad31D5F6015039404434e293C240`](https://bscscan.com/address/0x70693408E501ad31D5F6015039404434e293C240) (source venus-periphery [v1.6.1](https://github.com/VenusProtocol/venus-periphery/tree/v1.6.1/contracts/SmartDCA); configured by [VIP-687](https://app.venus.io/#/governance/proposal/687?chainId=56))
+- SmartDCAAdminLib: [`0x45cdE60617c2bD6950BfF9C5ABbb3ba3D54fF766`](https://bscscan.com/address/0x45cdE60617c2bD6950BfF9C5ABbb3ba3D54fF766) (library linked by SmartDCA, no proxy)
+- SmartDCALens: [`0xd713F0148936c7Aeb63F382126e564B8189C2cE5`](https://bscscan.com/address/0xd713F0148936c7Aeb63F382126e564B8189C2cE5) (no proxy)
 - PendlePTVaultAdapter (proxy): [`0x60Db419d8ea13C5827072Cf693D13cA1Ec6E0B4a`](https://bscscan.com/address/0x60Db419d8ea13C5827072Cf693D13cA1Ec6E0B4a)
 
 ## BNB Chain Testnet (Test-only)
@@ -35,6 +38,9 @@ BNB Trade contracts are money-moving. `PositionAccount` below is the implementat
 - SentinelOracle: [`0xa4f2B03919BAAdCA80C31406412C7Ee059A579D3`](https://testnet.bscscan.com/address/0xa4f2B03919BAAdCA80C31406412C7Ee059A579D3)
 - EBrake: [`0x957c09e3Ac3d9e689244DC74307c94111FBa8B42`](https://testnet.bscscan.com/address/0x957c09e3Ac3d9e689244DC74307c94111FBa8B42)
 - CollateralGateway: [`0x1B6D1ff76beb57CF7C9B2e05BE16cb9529DCa2F9`](https://testnet.bscscan.com/address/0x1B6D1ff76beb57CF7C9B2e05BE16cb9529DCa2F9) (no proxy)
+- SmartDCA (proxy): [`0x55C571844021044F1E57d0D019e1d0A9541dc1e0`](https://testnet.bscscan.com/address/0x55C571844021044F1E57d0D019e1d0A9541dc1e0)
+- SmartDCAAdminLib: [`0x8af6E9510A148FA24946617218EA12B58e92EF16`](https://testnet.bscscan.com/address/0x8af6E9510A148FA24946617218EA12B58e92EF16) (library linked by SmartDCA, no proxy)
+- SmartDCALens: [`0xd6EdED2BA1D6825F61C82c411C59a6C3b9DCF2E3`](https://testnet.bscscan.com/address/0xd6EdED2BA1D6825F61C82c411C59a6C3b9DCF2E3) (no proxy)
 
 ## Ethereum
 
