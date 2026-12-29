@@ -53,7 +53,7 @@ $$
 \text{stableUnitsPerBuy} \times \frac{\text{stableRedeemed}}{\text{roundStableUnits}} \times (1 - e) + \text{principalPerBuy} \times e
 $$
 
-where $$e$$ is the rate the round charged (`Round.feeRateBps` / 10,000), 0 when the round redeemed no more than its principal; `stableRedeemed` is the stable the round redeemed from its source; and `roundStableUnits` is the stable units the round sold. So each plan pays the fee on its own interest only. A plan's asset units are its units per buy times the growth of the first index over its settled rounds, plus its principal per buy times the growth of the second. Fees, index steps and bought amounts round down: a fee never takes more than its rate, and plans are never credited more asset than a round bought.
+where $$e$$ is the rate the round charged (`Round.feeRateBps` / 10,000), 0 when the round redeemed no more than its principal; `stableRedeemed` is the stable the round redeemed from its source; and `roundStableUnits` is the stable units the round sold. So when the round charges a fee, each plan's share is reduced by $$e$$ times its own interest, which can be negative for a plan whose stable lost value; a round that redeemed no more than its principal charges no plan. A plan's asset units are its units per buy times the growth of the first index over its settled rounds, plus its principal per buy times the growth of the second. Fees, index steps and bought amounts round down: a fee never takes more than its rate, and plans are never credited more asset than a round bought.
 
 ### Round calendar
 
@@ -68,7 +68,7 @@ A round's dates never move. Rounds run one after another per pair: if a round is
 | Plan owner                  | `topUpPlan`, `withdrawBought`, `cancelPlan`, `claimPlan`, `transferPlan`                                    |
 | Anyone                      | `createPlan` (for any `owner`), `syncPair`, `claimRewards`, views                                          |
 | Keepers (`isKeeper`)        | `startRound`, `swapRoundPart`, `settleRound`, from the round's lock time                                   |
-| Access Control Manager      | `forceBuy`, `addPair` and every setter, `pause`, `unpause`, `sweepToken` (see [Permissions at launch](#permissions-at-launch)) |
+| Access Control Manager      | `forceBuy`, `addPair` and every setter except the owner-only `setAccessControlManager`, `pause`, `unpause`, `sweepToken` (see [Permissions at launch](#permissions-at-launch)) |
 | Owner (Normal Timelock)     | `setAccessControlManager`, `transferOwnership`; the new owner then calls `acceptOwnership`                 |
 
 The keeper list is a plain allowlist set with `setKeeper`, not an ACM role. The deployment script puts SmartDCA behind a transparent proxy owned by `DefaultProxyAdmin`, initializes it with the Access Control Manager, the Reserve (the Venus Treasury) and SwapHelper, and makes the Normal Timelock its pending owner. [VIP-687](https://app.venus.io/#/governance/proposal/687?chainId=56) accepted ownership, granted the ACM permissions, and set the keeper, the allowed router and the pairs.
@@ -82,7 +82,7 @@ The keeper list is a plain allowlist set with `setKeeper`, not an ACM role. The 
 | Normal Timelock | Every ACM-checked function except `forceBuy` (18): `addPair`, `setYieldSource`, `setPairEnabled`, `setPairPaused`, `setMinAmountPerBuy`, `setBuyBounds`, `setMaxSlippage`, `setMaxOracleDeviation`, `setForceBuyMaxDeviation`, `setFeeRate`, `setKeeper`, `setAllowedRouter`, `sweepToken`, `pause`, `unpause`, `setSwapHelper`, `setMaxFeeRate`, `setReserve` |
 | Guardian ([`0x1C2C…AA6B`](https://bscscan.com/address/0x1C2CAc6ec528c20800B2fe734820D87b581eAA6B)) | The same as the Normal Timelock without `setSwapHelper`, `setMaxFeeRate` and `setReserve`, plus `forceBuy` (16) |
 | Liquidity Hub Operator ([`0x83f4…6a7A`](https://bscscan.com/address/0x83f426233B358A36953F6951161E76FB7c866a7A)) | `forceBuy`, `setFeeRate`, `setMaxSlippage` |
-| 1-signature pauser ([`0xCCa5…2948`](https://bscscan.com/address/0xCCa5a587eBDBe80f23c8610F2e53B03158e62948)) | `pause`, `setPairPaused` |
+| 1-signature pauser ([`0xCCa5…2948`](https://bscscan.com/address/0xCCa5a587eBDBe80f23c8610F2e53B03158e62948)) | `pause`, `setPairPaused` (which also resumes a pair, so the pauser can unpause a single pair but not the global `pause`) |
 
 `forceBuy` is not granted to the Normal Timelock: a timelock call is public once queued, so a fill at a known price could be front-run. The keeper is [`0xe962…5B07`](https://bscscan.com/address/0xe9621B9837A0Ff1333db579d5385Fdde88385B07), and the only allowed router is the PancakeSwap aggregator [`0x2f68…cfF7`](https://bscscan.com/address/0x2f68417A18dA681589F4eA64B9Cc9839209acfF7).
 
@@ -95,7 +95,7 @@ The keeper list is a plain allowlist set with `setKeeper`, not an ACM role. The 
 | `maxSlippageBps`          | 10 (0.1%)     | Up to `MAX_SLIPPAGE_BPS` (1%)     | `setMaxSlippage`             |
 | `maxOracleDeviationBps`   | 100 (1%)      | Up to 10,000; 10,000 turns the check off | `setMaxOracleDeviation` |
 | `forceBuyMaxDeviationBps` | 10 (0.1%)     | Up to `MAX_SLIPPAGE_BPS` (1%)     | `setForceBuyMaxDeviation`    |
-| `minBuys`, `maxBuys`      | 2, 60         | `minBuys` above 0, `maxBuys` up to `MAX_BUYS` (120) | `setBuyBounds` |
+| `minBuys`, `maxBuys`      | 2, 60         | `minBuys` above 0 and at most `maxBuys`, `maxBuys` up to `MAX_BUYS` (120) | `setBuyBounds` |
 | `minAmountPerBuy[stable]` | 10 tokens for USDT, USDC and U | Above 0; must be set before the stable's first pair | `setMinAmountPerBuy` |
 | `reserve`                 | Venus Treasury | Non-zero                         | `setReserve`                 |
 | `swapHelper`              | [SwapHelper](/technical-reference/reference-periphery/swap-helper) | Non-zero | `setSwapHelper`              |
@@ -179,7 +179,7 @@ Only the owner can call, after approving SmartDCA for `amount`. The schedule res
 ##### Errors
 
 - `NotPlanOwner`, `PlanNotActive`
-- `PlanInRunningRound` while the plan is in a round past its lock time that has not settled
+- `PlanInRunningRound` while the plan's buy is in the pair's next unsettled round and that round's lock time has passed
 - `PlanMatured` if every buy has settled
 - `PairDisabled` or `PairPaused`
 - `DepositTooSmall` if the stable received is under `minAmountPerBuy` times the buys left
@@ -226,7 +226,7 @@ The fee is `feeRateBps` of what the waiting stable redeems above its principal, 
 ##### Errors
 
 - `NotPlanOwner`, `PlanNotActive`, `ZeroAddress`
-- `PlanInRunningRound` while the plan is in a round past its lock time that has not settled
+- `PlanInRunningRound` while the plan's buy is in the pair's next unsettled round and that round's lock time has passed
 - `PlanMatured` if every buy has settled; claim it instead
 - `NotCoreSource` with `toCore` when the asset side is not in Core and the plan has bought asset
 
@@ -295,6 +295,7 @@ Keepers can call from the round's lock time. Rounds with nothing to buy are sett
 - `PairPaused`, or `RoundNotStarted` before the lock time
 - `RoundAlreadyStarted` if the round already started
 - `ZeroAmount` if the redeem returns nothing
+- the Hub's `ERC4626: redeem more than max` when the round's stable is above the Hub's per-call cap (`maxWithdrawalSize`, 10,000,000 tokens on the launch Hubs): the whole round is redeemed in one call
 
 ##### Events
 
@@ -379,7 +380,7 @@ Controlled by the Access Control Manager.
 
 - `RoundNotStarted` before 24 hours after the lock time, carrying the time it opens
 - `UnknownPair`, `PairPaused`, `ExceedsStableLeft`, `SlippageExceeded`
-- `ZeroAmount` if starting the round redeems nothing
+- `ZeroAmount` if starting the round redeems nothing, or the Hub's per-call cap error as in `startRound`, since `forceBuy` starts the round the same way
 - `StartRoundNotCalled` if no locked round is left once empty rounds are settled
 - on the fill that settles the round, the asset source's deposit error (`SourceCallFailed`, a Comptroller message or the Hub's error)
 
@@ -391,7 +392,7 @@ On the first call of a round, the events of `startRound`. Then `RoundPartSwapped
 
 #### syncPair
 
-Settles the pair's rounds with nothing to buy, and emits `RoundLocked` once the next round is locked. Callable by anyone.
+Settles the pair's rounds with nothing to buy, and emits `RoundLocked` once the next round is locked. Callable by anyone, also while the pair is paused (not while SmartDCA is paused).
 
 ```solidity
 function syncPair(uint32 pairId) external
@@ -420,7 +421,7 @@ Every function here is controlled by the Access Control Manager.
 | `addPair(stable, asset, stableKind, stableSource, assetKind, assetSource)` | Adds a pair with the yield source of each side. Both tokens need an oracle price and the stable a `minAmountPerBuy`. Its first round is the next to lock |
 | `setYieldSource(pairId, side, kind, source)`                              | Moves one pair side to a new Hub or Core vToken in the same call; plans keep their units. A stable side holding shares cannot move from its next lock time until that round settles (`PairLocked`). Works while paused |
 | `setPairEnabled(pairId, enabled)`                                         | Allows or stops new plans and top ups; running plans keep buying                                                                                   |
-| `setPairPaused(pairId, paused)`                                           | Stops or resumes one pair's keeper calls (`startRound`, `swapRoundPart`, `settleRound`), `forceBuy`, new plans and top ups. Withdraw, cancel, claim and transfer keep working                      |
+| `setPairPaused(pairId, paused)`                                           | Stops or resumes one pair's keeper calls (`startRound`, `swapRoundPart`, `settleRound`), `forceBuy`, new plans and top ups. Withdraw, cancel, claim, transfer and `syncPair` keep working                      |
 | `pause()`, `unpause()`                                                    | Stops or resumes every plan and round call on every pair. Views, admin setters and `claimRewards` keep working                                    |
 | `setKeeper(account, allowed)`                                             | Adds or removes a keeper                                                                                                                           |
 | `setAllowedRouter(router, allowed)`                                       | Adds or removes a router keeper swaps may call or approve                                                                                          |
@@ -431,7 +432,7 @@ Every function here is controlled by the Access Control Manager.
 | `setMaxOracleDeviation(newMaxOracleDeviationBps)`                          | Sets how far below the oracle value a keeper swap's `minOut` can be                                                                               |
 | `setForceBuyMaxDeviation(newMaxDeviationBps)`                              | Sets how far below the oracle value a `forceBuy` caller can pay                                                                                   |
 | `setMinAmountPerBuy(stable, newAmount)`                                    | Sets the least stable amount per buy for a stable                                                                                                  |
-| `setBuyBounds(newMinBuys, newMaxBuys)`                                     | Sets the fewest and most buys a new plan can have                                                                                                  |
+| `setBuyBounds(newMinBuys, newMaxBuys)`                                     | Sets the fewest and most buys a new plan can have; `newMinBuys` must be above 0 and at most `newMaxBuys`                                          |
 | `setReserve(newReserve)`                                                  | Sets the address that receives fees and rewards                                                                                                    |
 | `sweepToken(token, to)`                                                   | Sends `to` the balance of `token` not owed to plans or running rounds                                                                              |
 

@@ -11,7 +11,7 @@ description: "Buy an asset with a stable in monthly instalments while the stable
 - Once a month a **keeper** (a bot run by Venus) buys for every plan on the pair together, in one pooled round.
 - The asset bought is supplied to its yield source, where it keeps earning until the user takes it out.
 
-Each stable and asset combination is a **pair**, listed by governance with its own two yield sources: where the stable waits and where the bought asset is held. Each side of a pair can use a Liquidity Hub or a Core Pool market.
+Each stable and asset combination is a **pair**, added by the Normal Timelock or the Guardian with its own two yield sources: where the stable waits and where the bought asset is held. Each side of a pair can use a Liquidity Hub or a Core Pool market.
 
 ### Pairs at launch
 
@@ -23,7 +23,7 @@ Smart DCA went live on BNB Chain with [VIP-687](https://app.venus.io/#/governanc
 | USDC   | vhUSDC   | BTCB, ETH, WBNB | vBTC, vETH, vWBNB |
 | U      | vhU      | BTCB, ETH, WBNB | vBTC, vETH, vWBNB |
 
-Each buy must be at least 10 tokens of the stable, so the smallest plan is 20 tokens over two buys. The fee rate is 0. Contract addresses are in [Deployed Contracts](/deployed-contracts/periphery).
+The minimum deposit is 10 tokens of the stable per buy, so the smallest plan is 20 tokens over two buys. A Liquidity Hub exit fee can make the amount actually swapped in a buy a little lower. The fee rate is 0. Contract addresses are in [Deployed Contracts](/deployed-contracts/periphery).
 
 ### Why Smart DCA
 
@@ -31,13 +31,13 @@ Buying in fixed monthly instalments spreads the entry price over time instead of
 
 Smart DCA removes all three:
 
-- **One transaction to set up.** The user deposits once, and the buys run without them.
+- **One deposit to set up.** The user deposits once, and the buys run without them.
 - **No idle stable.** The stable still waiting earns yield until its buy.
 - **Pooled orders.** Every plan on a pair buys in the same round, so a pair makes one set of swaps a month however many plans it has.
 
 ### How a plan works
 
-1. **Deposit.** The user deposits the stable and picks the number of monthly buys (`createPlan`). The deposit is split into equal buys, 2 to 60 (`minBuys`, `maxBuys`, at most 120). Each buy must be at least the stable's `minAmountPerBuy`, set by governance: 10 tokens for USDT, USDC and U.
+1. **Deposit.** The user deposits the stable and picks the number of monthly buys (`createPlan`). The deposit is split into equal buys, 2 to 60 (`minBuys`, `maxBuys`, at most 120). The deposit must be at least the stable's `minAmountPerBuy` per buy: 10 tokens for USDT, USDC and U, set by the Normal Timelock or the Guardian.
 2. **Waiting.** The deposit goes into the pair's stable source and keeps earning interest there. Every buy takes an equal share of it, so later buys are slightly bigger than the first.
 3. **First buy.** A plan created before the pair's next lock time (the 15th of each month, see [Rounds](#rounds)) joins that round; from the lock time on it joins the round after.
 4. **Each round.** The plan's share of the round's stable is sold for the asset, and the asset bought is credited to the plan once the round settles.
@@ -57,13 +57,13 @@ The owner can also change a plan while it runs:
 
 Once every buy has settled, top up and cancel revert. Withdraw and claim still work.
 
-A plan cannot be topped up or cancelled while its buy is in a round past its lock time that has not settled yet. Withdrawing bought asset and transferring the plan still work then.
+A plan cannot be topped up or cancelled while its buy is in the pair's next unsettled round and that round's lock time has passed. Withdrawing bought asset and transferring the plan still work then.
 
 A contract can open a plan for a user: the caller pays, and `owner` can be any address. Withdraw, cancel and claim each pay a `receiver` the owner chooses.
 
 #### Paying out as Core vTokens
 
-Withdraw, cancel and claim can pay the asset as its Core vToken instead of the asset itself (`toCore`). The vTokens keep earning interest in Core. This also works when Core cannot redeem the asset, for example when the market has too little cash or redeem is paused. It does not work while Core is paused or the market's transfers are paused. SmartDCA does not enable the vTokens as collateral for the receiver.
+When the pair's asset side is a Core market, as for every pair at launch, withdraw, cancel and claim can pay the asset as its Core vToken instead of the asset itself (`toCore`). The vTokens keep earning interest in Core. This also works when Core cannot redeem the asset, for example when the market has too little cash or redeem is paused. It does not work while Core is paused or the market's transfers are paused. SmartDCA does not enable the vTokens as collateral for the receiver.
 
 ### Rounds
 
@@ -78,23 +78,23 @@ Every pair runs one round a month, and all pairs share the same calendar. A roun
 
 Round dates never move. If a round is still running when the next 15th arrives, the next round can start as soon as it settles. A month in which no plan buys on a pair settles with nothing swapped.
 
-The keeper picks the size of each swap, so a large round can be bought over several swaps. Each swap goes through [SwapHelper](/technical-reference/reference-periphery/swap-helper) on a route built and signed by the Venus swap API.
+The keeper picks the size of each swap, so a large round can be bought over several swaps. Its stable is redeemed from the Liquidity Hub in one call, though, and each launch Hub caps a single redeem at 10,000,000 tokens, so a larger round cannot start (see [Risks](#risks)). Each swap goes through [SwapHelper](/technical-reference/reference-periphery/swap-helper) on a route built and signed by the Venus swap API.
 
 ### Protection on every swap
 
 Each keeper swap has to pass three checks on-chain:
 
-- **Slippage.** The swap must return at least the keeper's quote less `maxSlippageBps`: 0.1%, at most 1%. The quote is the keeper's own number, so the oracle band below is what bounds it.
-- **Oracle band.** That minimum may be at most `maxOracleDeviationBps` below the [Resilient Oracle](/risk/resilient-price-oracle) value of the stable sold: 1%. Governance can raise it up to 100%, which turns this check off. Lock times and round sizes are public, so this bounds a pool moved just before the quote, and a compromised keeper key passing a near-zero quote.
+- **Slippage.** The swap must return at least the keeper's quote less `maxSlippageBps`: 0.1%, at most 1% (the Normal Timelock, the Guardian or the Liquidity Hub Operator can change it). The quote is the keeper's own number, so the oracle band below is what bounds it.
+- **Oracle band.** That minimum may be at most `maxOracleDeviationBps` below the [Resilient Oracle](/risk/resilient-price-oracle) value of the stable sold: 1%. The Normal Timelock or the Guardian can raise it up to 100%, which turns this check off. Lock times and round sizes are public, so this bounds a pool moved just before the quote, and a compromised keeper key passing a near-zero quote.
 - **Route.** The swap may only call and approve routers on an allowlist (at launch, only the PancakeSwap aggregator), every sweep must send the pair's stable or asset back to SmartDCA, and all of the stable in the swap must be sold.
 
 ### Fees
 
-The fee is a share of the **interest the waiting stable earns** only, never of the principal. There is no fee on the asset's interest in Core, on withdrawals or on claims. When a round redeems its stable, it takes `feeRateBps` of what it redeemed above the principal of its plans and sends it to the Venus Treasury (SmartDCA's `reserve` address, which governance can change). A round that redeemed no more than its principal pays no fee. Each plan pays the fee on its own interest.
+The fee is a share of the **interest the waiting stable earns** only, never of the principal. There is no fee on the asset's interest in Core, on withdrawals or on claims. When a round redeems its stable, it takes `feeRateBps` of what it redeemed above the principal of its plans and sends it to the Venus Treasury (SmartDCA's `reserve` address, which only the Normal Timelock can change). The fee is set on the round as a whole: a round that redeemed no more than the principal of its plans pays no fee, even if some of its plans gained. Otherwise each plan's share is reduced by the fee rate times its own interest, which can be negative, so a plan whose stable lost value while others gained gets slightly more than its share.
 
 A cancel takes the same rate on the interest of the stable still waiting.
 
-The fee rate is 0 at launch. Governance can set it up to `maxFeeRateBps` (20%), and can raise that cap to 100%.
+The fee rate is 0 at launch. The Normal Timelock, the Guardian or the Liquidity Hub Operator can set it up to `maxFeeRateBps` (20%); only the Normal Timelock can raise that cap, up to 100%.
 
 These are SmartDCA's fees only. A yield source can charge its own: a Liquidity Hub can take an exit fee of up to 5% on each redeem, principal included, and its [management and performance fees](/whats-new/liquidity-hub#fees) lower the value of the stable waiting in it. Core can take a redeem fee when the asset itself is paid out (not with `toCore`). All of these are set outside SmartDCA, by governance.
 
@@ -109,10 +109,10 @@ From **24 hours** after a round's lock time, `forceBuy` lets an account authoriz
 | Action                | Stops                                                                        | Keeps working                           |
 | --------------------- | ---------------------------------------------------------------------------- | --------------------------------------- |
 | `pause`               | Everything on every pair, including withdraw, cancel, claim and transfer     | Views, admin setters and `claimRewards` |
-| `setPairPaused(pair)` | That pair's rounds (start, swaps, settle), `forceBuy`, new plans and top ups | Withdraw, cancel, claim and transfer    |
+| `setPairPaused(pair)` | That pair's rounds (start, swaps, settle), `forceBuy`, new plans and top ups | Withdraw, cancel, claim, transfer and `syncPair` |
 | `setPairEnabled(pair, false)` | New plans and top ups on that pair                    | Running plans keep buying                     |
 
-`pause` and `setPairPaused` can be called by the Normal Timelock, the Guardian and a one-signature Venus pauser multisig, so a pause does not wait for more signers. `unpause` is held only by the Normal Timelock and the Guardian.
+`pause` and `setPairPaused` can be called by the Normal Timelock, the Guardian and a one-signature Venus pauser multisig, so a pause does not wait for more signers. `setPairPaused` also resumes a pair, so the pauser can unpause a single pair; the global `unpause` is held only by the Normal Timelock and the Guardian.
 
 While a pair is paused, a plan whose buy is in a locked round still cannot cancel until that round settles. Rounds whose lock time passes during a pause run one after another once the pair is unpaused.
 
@@ -122,7 +122,8 @@ While a pair is paused, a plan whose buy is in a locked round still cannot cance
 - **Yield sources.** The waiting stable and the bought asset carry the risks of their sources: a Liquidity Hub carries the risks of the [yield families](/whats-new/liquidity-hub#the-yield-families-sources) it routes to, and a Core market the risks of that market.
 - **Withdrawals.** Paying the asset itself needs Core to redeem it. When it cannot, the asset can be paid as Core vTokens instead. Cancelling, and each round, also need the stable's source to pay out the waiting stable. There is no such fallback for the stable, so if the source cannot pay, a cancel waits until it can.
 - **Keeper.** Rounds depend on the keeper and the swap API. If either is down, a round waits until the keeper resumes or `forceBuy` runs it.
-- **Stalled rounds.** A round settles only once the asset's source accepts the asset bought. If it refuses, for example when a Core market reaches its supply cap or minting is paused, the round waits, and plans in it cannot top up or cancel until it settles.
+- **Stalled rounds.** A round settles only once the asset's source accepts the asset bought. If it refuses, for example when a Core market reaches its supply cap or minting is paused, the round waits, and plans in it cannot top up or cancel until it settles. The asset side can be moved to another source during a round (`setYieldSource`) to let it settle.
+- **Round size.** `startRound` redeems the whole round's stable from its Liquidity Hub in one call, and each launch Hub caps a single redeem at 10,000,000 tokens (`maxWithdrawalSize`). A round above that reverts at `startRound`, and `forceBuy`, which starts a round the same way, cannot get around it. Such a round waits until the Hub's cap is raised.
 
 SmartDCA never borrows and never enables a market as collateral, so nothing it holds can be liquidated.
 
