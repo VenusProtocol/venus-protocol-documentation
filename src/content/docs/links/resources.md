@@ -23,6 +23,7 @@ Verify the network, market, token, contract address, and transaction details bef
 * [Contracts overview](/technical-reference/contracts-overview)
 * [Deployed markets](/deployed-contracts/markets)
 * [API](/services/api)
+* [SDK](/services/sdk)
 * [Subgraphs (deprecated)](/services/subgraphs)
 * [Security and audits](/links/security-and-audits)
 
