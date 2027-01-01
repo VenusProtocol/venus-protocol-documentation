@@ -8,6 +8,8 @@ The Venus Protocol API exposes indexed lending-market, pool, and governance data
 * **Market and pool data** — listed markets, pool configuration, historical market snapshots, and aggregate TVL
 * **Governance data** — proposals, votes, and voter activity
 
+To read account positions or build transactions in TypeScript on BNB Chain, use the [Venus SDK](/services/sdk). It does not cover the legacy isolated pools.
+
 :::caution
 API responses are derived from indexed data and can lag the chain, omit a recent event, or temporarily fail. Do not treat them as authoritative for transaction simulation, balances, permissions, market pause state, prices, or liquidation safety. Read the relevant contracts through an RPC endpoint at a recorded block when correctness depends on live state.
 :::

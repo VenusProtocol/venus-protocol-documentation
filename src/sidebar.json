@@ -1139,6 +1139,10 @@
         "link": "/services/api"
       },
       {
+        "label": "SDK",
+        "link": "/services/sdk"
+      },
+      {
         "label": "Subgraphs (deprecated)",
         "link": "/services/subgraphs"
       }
